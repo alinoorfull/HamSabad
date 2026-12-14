@@ -1,0 +1,3768 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D6E66" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="هم‌سبد" />
+  <title>هم‌سبد | لیست خرید هوشمند و زنده خانواده</title>
+  <meta name="description" content="وب‌اپلیکیشن هوشمند، ساده و مشترک لیست خرید با اتصال زنده گیت‌هاب برای گوشی شما و بانوی خونه" />
+  <meta property="og:title" content="هم‌سبد | لیست خرید هوشمند و زنده خانواده" />
+  <meta property="og:description" content="لیست خرید مشترک، سریع و آفلاین با اتصال لحظه‌ای بین دو گوشی" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./icon-512.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-2: #EFEFE9;
+      --surface-hover: #E7E6DE;
+      --text: #162220;
+      --text-2: #556864;
+      --text-3: #899894;
+      --primary: #0D6E66;
+      --primary-light: #14B8A6;
+      --primary-soft: rgba(13, 110, 102, 0.11);
+      --primary-border: rgba(13, 110, 102, 0.25);
+      --urgent: #DC2626;
+      --urgent-soft: rgba(220, 38, 38, 0.10);
+      --amber: #B45309;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --rose: #BE185D;
+      --rose-soft: rgba(236, 72, 153, 0.12);
+      --border: rgba(22, 34, 32, 0.08);
+      --shadow-sm: 0 2px 8px rgba(13, 35, 30, 0.05);
+      --shadow-md: 0 8px 24px rgba(13, 35, 30, 0.08);
+      --shadow-lg: 0 18px 44px rgba(13, 35, 30, 0.18);
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --nav-h: 68px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0C1313;
+      --surface: #141F1F;
+      --surface-2: #1C2A2A;
+      --surface-hover: #253737;
+      --text: #EFF5F3;
+      --text-2: #9EB4AF;
+      --text-3: #6C827D;
+      --primary: #14B8A6;
+      --primary-light: #2DD4BF;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-border: rgba(20, 184, 166, 0.32);
+      --urgent: #F87171;
+      --urgent-soft: rgba(248, 113, 113, 0.15);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --rose: #F472B6;
+      --rose-soft: rgba(244, 114, 182, 0.16);
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.56);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      color: inherit;
+      touch-action: manipulation;
+    }
+
+    /* Prevent iOS Safari auto-zoom on input focus */
+    input[type="text"], input[type="password"], input[type="url"], input[type="number"], textarea {
+      font-size: 16px;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 28px);
+      position: relative;
+    }
+
+    /* ==================== HEADER ==================== */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 245, 240, 0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 16px 9px;
+      transition: background 0.25s ease;
+    }
+    [data-theme="dark"] .top-header {
+      background: rgba(12, 19, 19, 0.90);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 39px;
+      height: 39px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0D6E66, #14B8A6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(13, 110, 102, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-icon svg { width: 25px; height: 25px; }
+
+    .brand-text {
+      min-width: 0;
+    }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .role-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .role-badge.spouse {
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      padding: 2px 0 0;
+      border: none;
+      background: transparent;
+      max-width: 100%;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-3);
+      flex-shrink: 0;
+    }
+    .sync-dot.ok { background: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,0.22); }
+    .sync-dot.syncing { background: #F59E0B; animation: pulseDot 1s infinite; }
+    .sync-dot.err { background: #EF4444; }
+    @keyframes pulseDot { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(1.45);opacity:0.45} }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+    .icon-btn.spinning { animation: spin360 0.8s linear infinite; }
+    @keyframes spin360 { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* ==================== BANNERS ==================== */
+    .welcome-banner {
+      margin: 12px 16px 0;
+      background: linear-gradient(135deg, rgba(13, 110, 102, 0.11), rgba(20, 184, 166, 0.05));
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .welcome-banner-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .welcome-banner-sub {
+      font-size: 0.76rem;
+      color: var(--text-2);
+      margin-top: 2px;
+      line-height: 1.5;
+    }
+    .profile-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:active { transform: scale(0.95); }
+    .chip-btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: transparent;
+    }
+    .chip-btn.rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: rgba(190, 24, 93, 0.25);
+    }
+
+    /* ==================== LIST TABS ==================== */
+    .list-tabs-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .list-tabs-wrap::-webkit-scrollbar { display: none; }
+
+    .list-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-2);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+    }
+    .list-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(13, 110, 102, 0.28);
+    }
+    .list-tab .count-badge {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-weight: 800;
+    }
+    .list-tab.active .count-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+    .list-tab.add-tab {
+      background: transparent;
+      border: 1.5px dashed var(--primary-border);
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    /* ==================== QUICK ADD BAR ==================== */
+    .quick-add-section {
+      padding: 8px 16px 6px;
+      position: relative;
+      z-index: 30;
+    }
+    .quick-add-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 6px 8px 6px 6px;
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .quick-add-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 8px 28px rgba(13, 110, 102, 0.16);
+    }
+    .quick-add-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 8px 6px;
+      min-width: 0;
+    }
+    .quick-add-input::placeholder { color: var(--text-3); font-size: 0.88rem; }
+
+    .qa-tool-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .qa-tool-btn:active { transform: scale(0.92); }
+    .qa-tool-btn.listening {
+      background: var(--urgent);
+      color: #fff;
+      animation: pulseDot 1s infinite;
+    }
+    .qa-submit-btn {
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(135deg, #0D6E66, #14B8A6);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(13, 110, 102, 0.30);
+    }
+    .qa-submit-btn:active { transform: scale(0.95); }
+
+    .suggestions-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 2px 2px;
+      scrollbar-width: none;
+    }
+    .suggestions-bar::-webkit-scrollbar { display: none; }
+    .suggestion-chip {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==================== STATS & FILTER STRIP ==================== */
+    .stats-strip {
+      padding: 8px 16px 4px;
+    }
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .stats-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .stats-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stats-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .mini-filter {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-filter.active-urgent {
+      background: var(--urgent-soft);
+      color: var(--urgent);
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+    .mini-filter.active-spouse {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: rgba(190, 24, 93, 0.28);
+    }
+    .progress-track {
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0D6E66, #14B8A6);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Budget Summary Bar (Only visible when Price Mode is active on this device) */
+    .budget-bar {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .budget-numbers {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .budget-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 9px;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .budget-chip.bought {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .budget-history-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ==================== PAGES & LIST ITEMS ==================== */
+    .page-view {
+      display: none;
+      padding: 8px 16px 16px;
+      animation: fadeUp 0.2s ease;
+    }
+    .page-view.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .cat-group { margin-bottom: 14px; }
+    .cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 4px 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cat-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-2);
+    }
+    .cat-count {
+      font-size: 0.72rem;
+      background: var(--surface-2);
+      color: var(--text-2);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .items-stack { display: flex; flex-direction: column; gap: 8px; }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+    .item-card.urgent {
+      border-right: 4px solid var(--urgent);
+      background: linear-gradient(270deg, var(--urgent-soft) 0%, var(--surface) 24%);
+    }
+    .item-card.checked {
+      opacity: 0.68;
+      background: var(--surface-2);
+      box-shadow: none;
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--primary-border);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 0;
+    }
+    .item-card.urgent .check-btn { border-color: var(--urgent); }
+    .check-btn.is-checked {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .check-btn svg {
+      width: 15px;
+      height: 15px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s ease;
+    }
+    .check-btn.is-checked svg { opacity: 1; transform: scale(1); }
+
+    .item-body { flex: 1; min-width: 0; cursor: pointer; }
+    .item-top-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .item-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .item-card.checked .item-name {
+      text-decoration: line-through;
+      color: var(--text-2);
+      font-weight: 500;
+    }
+    .urgent-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      background: var(--urgent-soft);
+      color: var(--urgent);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .item-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .meta-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .meta-note { font-size: 0.76rem; color: var(--text-2); }
+    .meta-author {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-3);
+      margin-right: auto;
+    }
+    .meta-author.from-spouse { color: var(--rose); }
+
+    /* Quick Price Button right on the card (when Price Mode is active) */
+    .quick-price-btn {
+      border: 1px dashed rgba(180, 83, 9, 0.35);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 0.73rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .quick-price-btn.has-price {
+      border-style: solid;
+      border-color: rgba(180, 83, 9, 0.30);
+    }
+    .quick-price-btn:active { transform: scale(0.94); }
+
+    .item-edit-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Visual Tile View */
+    .tile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .item-tile {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 8px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+      min-height: 114px;
+      justify-content: center;
+    }
+    .item-tile:active { transform: scale(0.95); }
+    .item-tile.needed {
+      border-color: var(--primary-border);
+      background: linear-gradient(180deg, var(--surface) 58%, var(--primary-soft) 100%);
+    }
+    .item-tile.urgent {
+      border-color: rgba(220, 38, 38, 0.45);
+      background: linear-gradient(180deg, var(--surface) 45%, var(--urgent-soft) 100%);
+    }
+    .item-tile.checked {
+      opacity: 0.56;
+      background: var(--surface-2);
+      border-color: transparent;
+      box-shadow: none;
+    }
+    .tile-emoji { font-size: 1.85rem; line-height: 1; }
+    .tile-name {
+      font-size: 0.81rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .item-tile.checked .tile-name { text-decoration: line-through; }
+    .tile-qty {
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .item-tile.urgent .tile-qty { background: var(--urgent); }
+    .tile-price-btn {
+      border: 1px dashed rgba(180, 83, 9, 0.35);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 2px 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+    .tile-price-btn.has-price { border-style: solid; }
+    .item-meta-banner {
+      font-size: 0.75rem;
+      color: var(--text-2);
+      background: var(--surface-2);
+      padding: 7px 11px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tile-edit-mini {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text-2);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .tile-urgent-dot { position: absolute; top: 7px; right: 7px; font-size: 0.75rem; }
+
+    /* Completed Section */
+    .completed-wrap {
+      margin-top: 20px;
+      border-top: 1px dashed var(--border);
+      padding-top: 14px;
+    }
+    .completed-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .completed-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .text-danger-btn {
+      border: none;
+      background: var(--urgent-soft);
+      color: var(--urgent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .text-save-btn {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Empty State & Celebration */
+    .empty-state {
+      text-align: center;
+      padding: 34px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      margin-top: 10px;
+    }
+    .empty-emoji { font-size: 3rem; margin-bottom: 8px; }
+    .empty-title { font-size: 1rem; font-weight: 800; margin: 0 0 6px; }
+    .empty-sub { font-size: 0.83rem; color: var(--text-2); margin: 0 0 18px; line-height: 1.65; }
+    .empty-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+    .celebrate-banner {
+      background: linear-gradient(135deg, #0D6E66, #14B8A6);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(13, 110, 102, 0.28);
+    }
+
+    /* ==================== CATALOG PAGE ==================== */
+    .catalog-search {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .catalog-search:focus { border-color: var(--primary); }
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .cat-pills::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-pill.active { background: var(--primary); color: #fff; border-color: transparent; }
+    .catalog-tile {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .catalog-tile:active { transform: scale(0.94); }
+    .catalog-tile.in-list { border-color: var(--primary); background: var(--primary-soft); }
+    .catalog-check {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.68rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    /* ==================== PANELS, FORMS & SETTINGS ==================== */
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel-desc {
+      font-size: 0.81rem;
+      color: var(--text-2);
+      margin: 0 0 14px;
+      line-height: 1.65;
+    }
+    .btn-block {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn-block:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0D6E66, #14B8A6);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(13, 110, 102, 0.25);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-danger { background: var(--urgent-soft); color: var(--urgent); }
+    .btn-row { display: flex; gap: 8px; }
+    .btn-row > * { flex: 1; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-2);
+      margin-bottom: 5px;
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); background: var(--surface); }
+    .form-control.ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+    .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .setting-info h4 { margin: 0 0 2px; font-size: 0.88rem; font-weight: 700; }
+    .setting-info p { margin: 0; font-size: 0.76rem; color: var(--text-2); line-height: 1.5; }
+
+    .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      bottom: 2px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: 0.25s;
+    }
+    .switch input:checked + .slider { background: var(--primary); border-color: transparent; }
+    .switch input:checked + .slider::before { transform: translateX(20px); }
+
+    .seg-tabs {
+      display: flex;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 13px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .seg-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-box {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      line-height: 1.75;
+      color: var(--text-2);
+    }
+    .guide-box ol { margin: 8px 0 0; padding-right: 18px; }
+    .guide-box li { margin-bottom: 5px; }
+    .guide-box code {
+      background: var(--surface);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-family: monospace;
+      color: var(--primary);
+      font-weight: 700;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .status-connected-box {
+      background: linear-gradient(135deg, rgba(13, 110, 102, 0.13), rgba(20, 184, 166, 0.06));
+      border: 1.5px solid var(--primary-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* ==================== BOTTOM NAV ==================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      height: calc(var(--nav-h) + var(--safe-bottom));
+      padding-bottom: var(--safe-bottom);
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 50;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.04);
+    }
+    [data-theme="dark"] .bottom-nav { background: rgba(20, 31, 31, 0.93); }
+    .nav-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      color: var(--text-3);
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .nav-btn .nav-ico { font-size: 1.32rem; line-height: 1; transition: transform 0.2s ease; }
+    .nav-btn.active { color: var(--primary); }
+    .nav-btn.active .nav-ico { transform: translateY(-2px) scale(1.08); }
+
+    /* ==================== MODALS (BOTTOM SHEETS) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 18, 0.54);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .bottom-sheet {
+      width: 100%;
+      max-width: 560px;
+      background: var(--surface);
+      border-radius: 26px 26px 0 0;
+      padding: 12px 18px calc(22px + var(--safe-bottom));
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .sheet-handle {
+      width: 42px;
+      height: 5px;
+      background: var(--border);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .sheet-title { font-size: 1rem; font-weight: 800; margin: 0; }
+    .close-sheet {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-2);
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .qty-stepper { display: flex; align-items: center; gap: 8px; }
+    .step-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .unit-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .unit-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .unit-chip.active { background: var(--primary); color: #fff; border-color: transparent; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--nav-h) + var(--safe-bottom) + 14px);
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #162220;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 16px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      max-width: calc(100% - 28px);
+    }
+    [data-theme="dark"] .toast { background: #EFF5F3; color: #0C1313; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+    .toast-action {
+      border: none;
+      background: var(--primary-light);
+      color: #062825;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .manage-list-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+
+    .receipt-card {
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .receipt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+    .receipt-items {
+      font-size: 0.76rem;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 512 512" fill="none">
+              <path d="M174 214 L224 128 M338 214 L288 128" stroke="#FFFFFF" stroke-width="32" stroke-linecap="round"/>
+              <rect x="96" y="206" width="320" height="44" rx="22" fill="#FFFFFF"/>
+              <path d="M122 250 L390 250 L360 384 C355 406 336 422 313 422 L199 422 C176 422 157 406 152 384 Z" fill="#FFFFFF" opacity="0.96"/>
+              <path d="M198 332 L238 370 L322 288" stroke="#0D6E66" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-row">
+              <h1>هم‌سبد</h1>
+              <span class="role-badge" id="headerRoleBadge" onclick="switchTab('settings')" style="cursor:pointer;"></span>
+            </div>
+            <button class="sync-pill" id="headerSyncPill" onclick="switchTab('sync')">
+              <span class="sync-dot" id="headerSyncDot"></span>
+              <span id="headerSyncText">اتصال زنده گیت‌هاب تنظیم نشده</span>
+            </button>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="viewModeBtn" onclick="toggleViewMode()" title="نمای لیستی / کارتی">⊞</button>
+          <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="حالت شب و روز">🌙</button>
+          <button class="icon-btn" id="quickSyncBtn" onclick="triggerManualSync()" title="به‌روزرسانی لحظه‌ای">🔄</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- First-time Identity Selection Banner -->
+    <div class="welcome-banner" id="profileBanner" style="display:none;">
+      <div>
+        <div class="welcome-banner-title">📱 این گوشی در دست کیست؟</div>
+        <div class="welcome-banner-sub">برای گوشی «من» امکان ثبت قیمت و جمع سبد فعال می‌شود؛ برای «بانوی خونه» محیط کاملاً ساده و بی‌شلوغی می‌ماند.</div>
+      </div>
+      <div class="profile-btns">
+        <button class="chip-btn primary" onclick="pickInitialProfile('me')">👤 گوشی من (با گزینه قیمت)</button>
+        <button class="chip-btn rose" onclick="pickInitialProfile('spouse')">💛 گوشی بانوی خونه (ساده)</button>
+      </div>
+    </div>
+
+    <!-- PWA Install Banner -->
+    <div class="welcome-banner" id="pwaInstallBanner" style="display:none;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div class="welcome-banner-title">📲 نصب «هم‌سبد» روی صفحه اصلی گوشی</div>
+        <div class="profile-btns">
+          <button class="chip-btn primary" onclick="installPWA()">نصب اپلیکیشن</button>
+          <button class="chip-btn" onclick="dismissInstallBanner()">بعداً</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 1: MAIN LIST ==================== -->
+    <section id="page-list" class="page-view active" style="padding:0;">
+      <div class="list-tabs-wrap" id="listTabsWrap"></div>
+
+      <!-- Smart Quick Add -->
+      <div class="quick-add-section">
+        <div class="quick-add-box">
+          <input type="text" id="quickAddInput" class="quick-add-input"
+                 placeholder="چی لازم داریم؟ مثلاً: گوجه ۲ کیلو، فوری نان..."
+                 autocomplete="off" />
+          <button class="qa-tool-btn" id="voiceBtn" onclick="startVoiceInput()" title="افزودن صوتی فارسی">🎙️</button>
+          <button class="qa-tool-btn" onclick="openBulkModal()" title="افزودن چندتایی از متن">📋</button>
+          <button class="qa-submit-btn" onclick="handleQuickAdd()">+ افزودن</button>
+        </div>
+        <div class="suggestions-bar" id="suggestionsBar" style="display:none;"></div>
+      </div>
+
+      <!-- Progress, Filters & Optional Budget Strip -->
+      <div class="stats-strip">
+        <div class="stats-card">
+          <div class="stats-top">
+            <div class="stats-label" id="statsSummaryText">۰ قلم باقی‌مانده</div>
+            <div class="stats-pills">
+              <button class="mini-filter" id="urgentFilterBtn" onclick="toggleFilter('urgent')">🔥 فوری</button>
+              <button class="mini-filter" id="spouseFilterBtn" onclick="toggleFilter('spouse')">💛 بانوی خونه</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <!-- Optional Per-Device Price Summary -->
+          <div class="budget-bar" id="budgetSummaryBar" style="display:none;">
+            <div class="budget-numbers">
+              <span class="budget-chip bought" id="boughtSumChip">سبد فعلی: ۰ ت</span>
+              <span class="budget-chip" id="allSumChip" style="display:none;">کل لیست: ۰ ت</span>
+            </div>
+            <button class="budget-history-btn" onclick="openReceiptsModal()">🧾 سابقه خریدها</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding: 10px 16px 16px;" id="listContainer"></div>
+    </section>
+
+    <!-- ==================== PAGE 2: QUICK CATALOG ==================== -->
+    <section id="page-catalog" class="page-view">
+      <div style="margin-bottom: 10px;">
+        <h2 style="margin: 4px 0 6px; font-size: 1.04rem; font-weight: 800;">✨ کاتالوگ جامع خرید ایرانی (تک‌لمسی)</h2>
+        <p style="margin: 0 0 10px; font-size: 0.8rem; color: var(--text-2);">
+          با یک لمس به لیست <strong id="catalogActiveListName"></strong> اضافه یا کم کنید (۱۶۸ کالای دسته‌بندی‌شده).
+        </p>
+        <input type="text" id="catalogSearchInput" class="catalog-search" placeholder="جستجو در اقلام پرمصرف خانه..." oninput="renderCatalog()" />
+        <div class="cat-pills" id="catalogCatPills"></div>
+      </div>
+      <div class="tile-grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- ==================== PAGE 3: LIVE GITHUB SYNC ==================== -->
+    <section id="page-sync" class="page-view">
+      <!-- Primary: Permanent GitHub Live Connection -->
+      <div class="panel-card">
+        <h3 class="panel-title">☁️ اتصال ثابت و لحظه‌ای بین دو گوشی (گیت‌هاب)</h3>
+        <p class="panel-desc">
+          با یک بار تنظیم روی گیت‌هاب، هر زمان <strong>بانوی خونه</strong> موردی را اضافه کند، در چند ثانیه روی گوشی شما در هر کجا به‌روز می‌شود — کاملاً رایگان، خصوصی و دائمی.
+        </p>
+
+        <!-- Connected Live Box -->
+        <div id="cloudConnectedBox" class="status-connected-box" style="display:none;">
+          <div style="font-size:0.88rem; font-weight:800; color:var(--primary); margin-bottom:4px;">🟢 اتصال ثابت گیت‌هاب فعال است</div>
+          <div id="cloudLastSyncLabel" style="font-size:0.76rem; color:var(--text-2); margin-bottom:11px;"></div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="btn-block btn-primary" onclick="shareSpousePairingLink()" style="padding:10px; font-size:0.82rem;">💛 ارسال لینک اتصال به گوشی بانوی خونه</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn-block btn-secondary" onclick="syncNow(true)" style="padding:9px; font-size:0.8rem;">🔄 همگام‌سازی الان</button>
+            <button class="btn-block btn-danger" onclick="disconnectCloud()" style="padding:9px; font-size:0.8rem; flex:0.65;">قطع اتصال</button>
+          </div>
+        </div>
+
+        <!-- GitHub Gist Config Form -->
+        <div id="gistConfigArea">
+          <div class="form-group">
+            <label class="form-label">۱. توکن دسترسی گیت‌هاب (فقط با مجوز gist):</label>
+            <input type="password" id="gistTokenInput" class="form-control ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">۲. شناسه Gist (در گوشی اول خالی بگذارید تا خودکار ساخته شود):</label>
+            <input type="text" id="gistIdInput" class="form-control ltr" placeholder="اختیاری — در اولین اتصال خودکار ساخته می‌شود" autocomplete="off" />
+          </div>
+          <button class="btn-block btn-primary" id="connectCloudBtn" onclick="saveAndConnectCloud()">🔗 ذخیره و فعال‌سازی اتصال دائم</button>
+
+          <details class="guide-box" open>
+            <summary style="cursor:pointer; font-weight:800; color:var(--text);">📖 راهنمای دقیق راه‌اندازی دائم در ۲ دقیقه (یک بار برای همیشه)</summary>
+            <ol>
+              <li>فایل‌های بسته را روی <strong>GitHub Pages</strong> خودتان آپلود کنید تا لینک دائمی اپ (مثلاً <code>username.github.io/hamsabad</code>) آماده شود.</li>
+              <li>در گیت‌هاب به صفحه <code>github.com/settings/tokens/new</code> بروید (توکن Classic).</li>
+              <li>نامی مثل <code>HamSabad</code> بگذارید، انقضا را روی <code>No expiration</code> قرار دهید و <strong>فقط تیک <code>gist</code></strong> را بزنید، سپس <code>Generate token</code> را کلیک کنید.</li>
+              <li>کد ساخته‌شده (شروع با <code>ghp_</code>) را در کادر بالا وارد کنید و <strong>کادر شناسه Gist را خالی بگذارید</strong>؛ سپس دکمه «ذخیره و فعال‌سازی» را بزنید. اپ خودش یک فضای کاملاً <strong>خصوصی (Secret Gist)</strong> می‌سازد.</li>
+              <li>در نهایت دکمه <strong>«ارسال لینک اتصال به گوشی بانوی خونه»</strong> را بزنید و در ایتا، بله یا واتساپ برای ایشان بفرستید. به محض لمس لینک در گوشی ایشان، اتصال برقرار و هویت گوشی روی «بانوی خونه» تنظیم می‌شود!</li>
+            </ol>
+            <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--border); font-size:0.75rem;">
+              <strong>نکته امنیتی مهم:</strong> هرگز توکن گیت‌هاب را داخل کد HTML مخزن عمومی نگذارید (گیت‌هاب فوراً باطلش می‌کند). روش بالا امن‌ترین استاندارد است: اپ روی GitHub Pages عمومی است ولی لیست خرید شما در یک Secret Gist کاملاً خصوصی همگام‌سازی می‌شود.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Receive Pairing Link / Backup Messenger Sync -->
+      <div class="panel-card">
+        <h3 class="panel-title">📥 اتصال با چسباندن لینک یا ارسال متنی</h3>
+        <p class="panel-desc">
+          اگر لینک اتصال (مخصوصاً در آیفون پس از نصب روی صفحه اصلی) را دریافت کرده‌اید، اینجا جای‌گذاری کنید؛ یا متن مرتب لیست را برای پیام‌رسان کپی کنید.
+        </p>
+        <div class="form-group" style="margin-bottom:8px;">
+          <textarea id="pasteSyncInput" class="form-control" rows="2" placeholder="لینک اتصال (#pair=...) یا کد ادغام دریافتی را اینجا بچسبانید..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn-block btn-primary" onclick="importFromPastedSync()" style="font-size:0.82rem;">⚡ اعمال لینک / ادغام</button>
+          <button class="btn-block btn-secondary" onclick="copyPlainTextList()" style="font-size:0.82rem;">📝 کپی متن لیست</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: SETTINGS ==================== -->
+    <section id="page-settings" class="page-view">
+      <!-- Identity & Price Mode -->
+      <div class="panel-card">
+        <h3 class="panel-title">👫 تنظیمات هویت این گوشی</h3>
+        <div class="form-group">
+          <label class="form-label">این گوشی متعلق به کیست؟</label>
+          <div class="seg-tabs" style="margin-bottom:0;">
+            <button class="seg-btn" id="roleMeBtn" onclick="setActiveRole('me')">👤 گوشی من</button>
+            <button class="seg-btn" id="roleSpouseBtn" onclick="setActiveRole('spouse')">💛 گوشی بانوی خونه</button>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:10px;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">نام نمایشی من:</label>
+            <input type="text" id="myNameInput" class="form-control" onchange="saveProfileNames()" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label">نام نمایشی همسر:</label>
+            <input type="text" id="spouseNameInput" class="form-control" onchange="saveProfileNames()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Features & Price Mode Toggle -->
+      <div class="panel-card">
+        <h3 class="panel-title">💰 امکانات و نمایش اختصاصی این گوشی</h3>
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>💰 فعال‌سازی درج قیمت و جمع سبد</h4>
+            <p>اختصاصی این گوشی: ثبت سریع قیمت هر کالا (تومان)، جمع کل سبد و آرشیو فاکتورها</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setBudgetToggle" onchange="toggleSetting('showBudget', this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>🔔 صدای ملایم هنگام ثبت مورد جدید از همسر</h4>
+            <p>وقتی اپ باز است و بانوی خونه موردی اضافه کند، یک زنگ ملایم پخش شود</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setChimeToggle" onchange="toggleSetting('partnerChime', this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>نمایش نام اضافه‌کننده روی هر قلم</h4>
+            <p>مشخص می‌کند هر مورد را شما یا بانوی خونه ثبت کرده است</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setAuthorToggle" onchange="toggleSetting('showAuthor', this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>حالت شب (تاریک)</h4>
+            <p>مناسب برای استفاده شبانه بدون خستگی چشم</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setDarkToggle" onchange="toggleTheme(this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <h4>لرزش لمسی هنگام تیک زدن</h4>
+            <p>بازخورد لرزشی ظریف هنگام خرید در فروشگاه</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="setHapticToggle" onchange="toggleSetting('haptic', this.checked)" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Manage Lists -->
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 class="panel-title" style="margin:0;">📂 مدیریت لیست‌های خرید</h3>
+          <button class="chip-btn primary" onclick="openNewListModal()">+ لیست جدید</button>
+        </div>
+        <div id="manageListsContainer"></div>
+      </div>
+
+      <!-- Install PWA Guide -->
+      <div class="panel-card">
+        <h3 class="panel-title">📲 نصب اپلیکیشن روی صفحه اصلی گوشی</h3>
+        <div class="guide-box" style="margin-top:0;">
+          <strong>🤖 اندروید (Chrome):</strong> منوی سه‌نقطه بالا ← <strong>Install app / Add to Home screen</strong><br/>
+          <strong>🍎 آیفون (Safari):</strong> دکمه اشتراک‌گذاری پایین (⬆️) ← <strong>Add to Home Screen</strong><br/>
+          <span style="font-size:0.74rem; display:block; margin-top:5px;">💡 نکته آیفون: در آیفون ابتدا اپ را روی Home Screen نصب کنید، سپس لینک اتصال همسر را در تب «همگام‌سازی» بچسبانید.</span>
+        </div>
+      </div>
+
+      <!-- Backup & Restore -->
+      <div class="panel-card">
+        <h3 class="panel-title">💾 پشتیبان‌گیری و بازیابی</h3>
+        <div class="btn-row">
+          <button class="btn-block btn-secondary" onclick="exportBackup()">⬇️ دانلود فایل بکاپ</button>
+          <button class="btn-block btn-secondary" onclick="document.getElementById('importFileInput').click()">⬆️ بازیابی فایل</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importBackup(event)" />
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-list" onclick="switchTab('list')">
+        <span class="nav-ico">🛒</span>
+        <span>لیست خرید</span>
+      </button>
+      <button class="nav-btn" id="nav-catalog" onclick="switchTab('catalog')">
+        <span class="nav-ico">✨</span>
+        <span>کاتالوگ</span>
+      </button>
+      <button class="nav-btn" id="nav-sync" onclick="switchTab('sync')">
+        <span class="nav-ico">☁️</span>
+        <span>اتصال زنده</span>
+      </button>
+      <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
+        <span class="nav-ico">⚙️</span>
+        <span>تنظیمات</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: ITEM EDITOR ==================== -->
+  <div class="modal-backdrop" id="itemModal" onclick="if(event.target===this) closeModal('itemModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">✏️ ویرایش و جزئیات کالا</h3>
+        <button class="close-sheet" onclick="closeModal('itemModal')">✕</button>
+      </div>
+      <input type="hidden" id="editItemId" />
+      <div class="item-meta-banner" id="editItemMetaBanner"></div>
+      <div class="form-group">
+        <label class="form-label">نام کالا:</label>
+        <input type="text" id="editItemName" class="form-control" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">مقدار و واحد:</label>
+        <div class="qty-stepper">
+          <button class="step-btn" onclick="stepEditQty(-1)">−</button>
+          <input type="text" id="editItemQty" class="form-control" style="text-align:center; font-weight:800; max-width:92px;" value="1" />
+          <button class="step-btn" onclick="stepEditQty(1)">+</button>
+          <input type="text" id="editItemUnit" class="form-control" placeholder="واحد..." style="flex:1;" />
+        </div>
+        <div class="unit-chips" id="editUnitChips"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">دسته‌بندی (بخش فروشگاه):</label>
+        <div class="unit-chips" id="editCatChips"></div>
+      </div>
+
+      <div class="form-group" id="editMoveListGroup">
+        <label class="form-label">لیست خرید (برای جابه‌جایی بین لیست‌ها):</label>
+        <div class="unit-chips" id="editListChips"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">یادداشت خرید (برند، نوع، توضیح):</label>
+        <input type="text" id="editItemNote" class="form-control" placeholder="مثلاً: کم‌چرب پگاه، سفت و تازه..." />
+      </div>
+
+      <div class="form-group" id="editPriceGroup">
+        <label class="form-label">💰 قیمت کل این قلم (تومان):</label>
+        <input type="text" inputmode="numeric" id="editItemPrice" class="form-control" placeholder="مثلاً: 120,000" oninput="formatPriceInput(this)" />
+      </div>
+
+      <div class="setting-row" style="border:none; padding: 4px 0 14px;">
+        <div class="setting-info">
+          <h4>🔥 کالای فوری و واجب</h4>
+          <p>در بالای دسته با نشان قرمز برجسته می‌شود</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="editItemUrgent" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-block btn-primary" onclick="saveItemEdit()">✓ ذخیره تغییرات</button>
+        <button class="btn-block btn-danger" onclick="deleteEditingItem()" style="flex:0.42;">🗑️ حذف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FAST IN-STORE PRICE ENTRY ==================== -->
+  <div class="modal-backdrop" id="quickPriceModal" onclick="if(event.target===this) closeModal('quickPriceModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="qpTitle">💰 ثبت سریع قیمت</h3>
+        <button class="close-sheet" onclick="closeModal('quickPriceModal')">✕</button>
+      </div>
+      <input type="hidden" id="qpItemId" />
+      <div style="font-size:0.82rem; color:var(--text-2); margin-bottom:10px;" id="qpMeta"></div>
+
+      <div class="form-group">
+        <label class="form-label">مبلغ پرداختی کل برای این قلم (تومان):</label>
+        <input type="text" inputmode="numeric" id="qpTotalInput" class="form-control"
+               style="font-size:1.25rem; font-weight:800; text-align:center; letter-spacing:0.5px;"
+               placeholder="مثلاً: 85,000" oninput="formatPriceInput(this)" />
+      </div>
+
+      <div class="form-group" id="qpUnitCalcBox" style="background:var(--surface-2); padding:10px 12px; border-radius:12px;">
+        <label class="form-label" style="margin-bottom:6px;">یا محاسبه خودکار از فی واحد (اختیاری):</label>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <input type="text" inputmode="numeric" id="qpUnitPriceInput" class="form-control"
+                 style="background:var(--surface);" placeholder="قیمت هر واحد (تومان)" oninput="calcFromUnitPrice(this)" />
+          <span id="qpQtyMultiplier" style="font-size:0.8rem; font-weight:800; white-space:nowrap; color:var(--primary);"></span>
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn-block btn-primary" onclick="saveQuickPrice(true)">✓ ثبت قیمت و تیک خرید</button>
+        <button class="btn-block btn-secondary" onclick="saveQuickPrice(false)" style="flex:0.65;">فقط ثبت قیمت</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RECEIPTS HISTORY ==================== -->
+  <div class="modal-backdrop" id="receiptsModal" onclick="if(event.target===this) closeModal('receiptsModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">🧾 سابقه خریدها و فاکتورها</h3>
+        <button class="close-sheet" onclick="closeModal('receiptsModal')">✕</button>
+      </div>
+      <div id="receiptsTotalSummary" style="background:var(--primary-soft); color:var(--primary); padding:10px 14px; border-radius:13px; font-weight:800; font-size:0.86rem; margin-bottom:12px;"></div>
+      <div id="receiptsListContainer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BULK PASTE ==================== -->
+  <div class="modal-backdrop" id="bulkModal" onclick="if(event.target===this) closeModal('bulkModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">📋 افزودن سریع چندتایی</h3>
+        <button class="close-sheet" onclick="closeModal('bulkModal')">✕</button>
+      </div>
+      <p class="panel-desc" style="margin-bottom:10px;">
+        لیست خرید را از پیام‌رسان کپی و اینجا وارد کنید (هر خط یا جدا شده با ویرگول). مقدار، واحد و دسته‌بندی خودکار تشخیص داده می‌شود.
+      </p>
+      <textarea id="bulkTextarea" class="form-control" rows="5" placeholder="مثلاً:&#10;گوجه ۲ کیلو&#10;شیر کم‌چرب ۲ بطری&#10;فوری نان سنگک ۳ تا&#10;مایع ظرفشویی"></textarea>
+      <div style="margin-top:12px;">
+        <button class="btn-block btn-primary" onclick="processBulkAdd()">✨ تحلیل و افزودن همه به لیست</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NEW LIST ==================== -->
+  <div class="modal-backdrop" id="newListModal" onclick="if(event.target===this) closeModal('newListModal')">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="listModalTitle">📂 ساخت لیست خرید جدید</h3>
+        <button class="close-sheet" onclick="closeModal('newListModal')">✕</button>
+      </div>
+      <input type="hidden" id="editListId" value="" />
+      <div class="form-group">
+        <label class="form-label">نام لیست:</label>
+        <input type="text" id="newListName" class="form-control" placeholder="مثلاً: مهمانی جمعه، داروخانه، سفر..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">آیکون لیست:</label>
+        <div class="unit-chips" id="newListIcons"></div>
+      </div>
+      <button class="btn-block btn-primary" id="listModalSubmitBtn" onclick="saveListModal()">✓ ساخت لیست</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastEl">
+    <span id="toastMsg"></span>
+    <button class="toast-action" id="toastActionBtn" style="display:none;"></button>
+  </div>
+
+  <script>
+    /* ============================================================
+       HAMSABAD v2.0 (هم‌سبد) — Audited Production Build
+       Live GitHub Gist Sync (ETag + CRDT Merge) | Role-Aware Price Mode
+       ============================================================ */
+
+    const CATEGORIES = [
+      { id: 'produce',  name: 'میوه و سبزیجات',   icon: '🥬' },
+      { id: 'dairy',    name: 'لبنیات و صبحانه',  icon: '🥛' },
+      { id: 'protein',  name: 'گوشت و پروتئین',   icon: '🍗' },
+      { id: 'bakery',   name: 'نان و شیرینی',     icon: '🥖' },
+      { id: 'pantry',   name: 'خواربار و پخت‌وپز', icon: '🥫' },
+      { id: 'snacks',   name: 'نوشیدنی و تنقلات', icon: '☕' },
+      { id: 'cleaning', name: 'شوینده و بهداشتی', icon: '🧼' },
+      { id: 'other',    name: 'داروخانه و لوازم خانه', icon: '📦' }
+    ];
+
+    const UNITS = ['عدد', 'کیلو', 'گرم', 'بسته', 'بطری', 'شانه', 'دسته', 'قالب', 'قوطی', 'شیشه', 'کیسه', 'لیتر', 'ورق'];
+    const LIST_EMOJIS = ['🛒', '🍎', '🏬', '🏠', '🎉', '💊', '🏕️', '👶', '🎁', '🔧'];
+
+    // 168 Meticulously Categorized Iranian Household Grocery Items
+    const CATALOG = [
+      // 1. میوه و سبزیجات (34)
+      { n:'گوجه‌فرنگی', c:'produce', e:'🍅', u:'کیلو' }, { n:'خیار', c:'produce', e:'🥒', u:'کیلو' },
+      { n:'سیب‌زمینی', c:'produce', e:'🥔', u:'کیلو' }, { n:'پیاز', c:'produce', e:'🧅', u:'کیلو' },
+      { n:'سیر', c:'produce', e:'🧄', u:'کیلو' }, { n:'هویج', c:'produce', e:'🥕', u:'کیلو' },
+      { n:'فلفل دلمه‌ای', c:'produce', e:'🫑', u:'کیلو' }, { n:'فلفل سبز تند', c:'produce', e:'🌶️', u:'کیلو' },
+      { n:'بادمجان', c:'produce', e:'🍆', u:'کیلو' }, { n:'کدو سبز', c:'produce', e:'🥒', u:'کیلو' },
+      { n:'کاهو', c:'produce', e:'🥬', u:'عدد' }, { n:'کلم سفید و قرمز', c:'produce', e:'🥬', u:'عدد' },
+      { n:'گل‌کلم و بروکلی', c:'produce', e:'🥦', u:'کیلو' }, { n:'لوبیا سبز', c:'produce', e:'🫛', u:'کیلو' },
+      { n:'نخودفرنگی', c:'produce', e:'🫛', u:'بسته' }, { n:'قارچ', c:'produce', e:'🍄', u:'بسته' },
+      { n:'سبزی خوردن', c:'produce', e:'🌿', u:'کیلو' }, { n:'سبزی قورمه', c:'produce', e:'🌿', u:'کیلو' },
+      { n:'سبزی آش و کوکو', c:'produce', e:'🌿', u:'کیلو' }, { n:'جعفری و گشنیز', c:'produce', e:'🌿', u:'دسته' },
+      { n:'لیموترش', c:'produce', e:'🍋', u:'کیلو' }, { n:'نارنج', c:'produce', e:'🍊', u:'کیلو' },
+      { n:'سیب', c:'produce', e:'🍎', u:'کیلو' }, { n:'موز', c:'produce', e:'🍌', u:'کیلو' },
+      { n:'پرتقال', c:'produce', e:'🍊', u:'کیلو' }, { n:'نارنگی', c:'produce', e:'🍊', u:'کیلو' },
+      { n:'انار', c:'produce', e:'🍎', u:'کیلو' }, { n:'هندوانه', c:'produce', e:'🍉', u:'عدد' },
+      { n:'خربزه و طالبی', c:'produce', e:'🍈', u:'عدد' }, { n:'انگور', c:'produce', e:'🍇', u:'کیلو' },
+      { n:'هلو و شلیل', c:'produce', e:'🍑', u:'کیلو' }, { n:'کیوی', c:'produce', e:'🥝', u:'کیلو' },
+      { n:'توت‌فرنگی', c:'produce', e:'🍓', u:'بسته' }, { n:'ذرت', c:'produce', e:'🌽', u:'بسته' },
+
+      // 2. لبنیات و صبحانه (18)
+      { n:'شیر', c:'dairy', e:'🥛', u:'بطری' }, { n:'ماست ساده', c:'dairy', e:'🥣', u:'عدد' },
+      { n:'ماست چکیده و موسیر', c:'dairy', e:'🥣', u:'عدد' }, { n:'پنیر صبحانه', c:'dairy', e:'🧀', u:'بسته' },
+      { n:'پنیر خامه‌ای', c:'dairy', e:'🧀', u:'بسته' }, { n:'پنیر پیتزا', c:'dairy', e:'🧀', u:'بسته' },
+      { n:'کره', c:'dairy', e:'🧈', u:'قالب' }, { n:'خامه صبحانه', c:'dairy', e:'🥛', u:'بسته' },
+      { n:'دوغ', c:'dairy', e:'🥛', u:'بطری' }, { n:'کشک', c:'dairy', e:'🫙', u:'شیشه' },
+      { n:'تخم‌مرغ', c:'dairy', e:'🥚', u:'شانه' }, { n:'عسل', c:'dairy', e:'🍯', u:'شیشه' },
+      { n:'مربا', c:'dairy', e:'🍓', u:'شیشه' }, { n:'ارده و شیره', c:'dairy', e:'🫙', u:'شیشه' },
+      { n:'حلواشکری', c:'dairy', e:'🍮', u:'بسته' }, { n:'کره بادام‌زمینی', c:'dairy', e:'🥜', u:'شیشه' },
+      { n:'شکلات صبحانه', c:'dairy', e:'🍫', u:'شیشه' }, { n:'شیرکاکائو', c:'dairy', e:'🥛', u:'عدد' },
+
+      // 3. گوشت و پروتئین (13)
+      { n:'مرغ کامل تازه', c:'protein', e:'🍗', u:'کیلو' }, { n:'سینه مرغ', c:'protein', e:'🍗', u:'کیلو' },
+      { n:'ران مرغ', c:'protein', e:'🍗', u:'کیلو' }, { n:'گوشت خورشتی', c:'protein', e:'🥩', u:'کیلو' },
+      { n:'گوشت چرخ‌کرده', c:'protein', e:'🥩', u:'کیلو' }, { n:'گوشت آبگوشتی', c:'protein', e:'🥩', u:'کیلو' },
+      { n:'گوشت بوقلمون', c:'protein', e:'🍗', u:'کیلو' }, { n:'ماهی', c:'protein', e:'🐟', u:'کیلو' },
+      { n:'میگو', c:'protein', e:'🦐', u:'بسته' }, { n:'تن ماهی', c:'protein', e:'🥫', u:'قوطی' },
+      { n:'جگر و دل', c:'protein', e:'🥩', u:'کیلو' }, { n:'سوسیس و کالباس', c:'protein', e:'🌭', u:'بسته' },
+      { n:'همبرگر و ناگت', c:'protein', e:'🍔', u:'بسته' },
+
+      // 4. نان و شیرینی (9)
+      { n:'نان سنگک', c:'bakery', e:'🥖', u:'عدد' }, { n:'نان بربری', c:'bakery', e:'🥖', u:'عدد' },
+      { n:'نان لواش', c:'bakery', e:'🫓', u:'عدد' }, { n:'نان تافتون', c:'bakery', e:'🫓', u:'عدد' },
+      { n:'نان تست', c:'bakery', e:'🍞', u:'بسته' }, { n:'نان باگت', c:'bakery', e:'🥖', u:'عدد' },
+      { n:'نان همبرگر', c:'bakery', e:'🍔', u:'بسته' }, { n:'شیرینی و کیک', c:'bakery', e:'🥐', u:'کیلو' },
+      { n:'نون قندی و نان شیرمال', c:'bakery', e:'🥐', u:'عدد' },
+
+      // 5. خواربار و پخت‌وپز (35)
+      { n:'برنج', c:'pantry', e:'🍚', u:'کیسه' }, { n:'روغن سرخ‌کردنی', c:'pantry', e:'🫗', u:'بطری' },
+      { n:'روغن پخت‌وپز', c:'pantry', e:'🫗', u:'بطری' }, { n:'روغن زیتون', c:'pantry', e:'🫒', u:'بطری' },
+      { n:'روغن کنجد', c:'pantry', e:'🫗', u:'بطری' }, { n:'رب گوجه‌فرنگی', c:'pantry', e:'🥫', u:'قوطی' },
+      { n:'رب انار', c:'pantry', e:'🫙', u:'شیشه' }, { n:'ماکارونی', c:'pantry', e:'🍝', u:'بسته' },
+      { n:'لازانیا', c:'pantry', e:'🍝', u:'بسته' }, { n:'رشته آشی', c:'pantry', e:'🍜', u:'بسته' },
+      { n:'رشته پلویی', c:'pantry', e:'🍜', u:'بسته' }, { n:'عدس', c:'pantry', e:'🫘', u:'بسته' },
+      { n:'لپه', c:'pantry', e:'🫘', u:'بسته' }, { n:'لوبیا قرمز', c:'pantry', e:'🫘', u:'بسته' },
+      { n:'لوبیا چیتی', c:'pantry', e:'🫘', u:'بسته' }, { n:'لوبیا سفید', c:'pantry', e:'🫘', u:'بسته' },
+      { n:'نخود', c:'pantry', e:'🫘', u:'بسته' }, { n:'ماش و بلغور', c:'pantry', e:'🌾', u:'بسته' },
+      { n:'جو پرک', c:'pantry', e:'🌾', u:'بسته' }, { n:'آرد سفید', c:'pantry', e:'🌾', u:'بسته' },
+      { n:'آرد سوخاری', c:'pantry', e:'🌾', u:'بسته' }, { n:'شکر', c:'pantry', e:'🧂', u:'بسته' },
+      { n:'نمک', c:'pantry', e:'🧂', u:'بسته' }, { n:'زردچوبه و فلفل', c:'pantry', e:'🌶️', u:'بسته' },
+      { n:'ادویه خورشتی و دارچین', c:'pantry', e:'🌶️', u:'بسته' }, { n:'زعفران', c:'pantry', e:'✨', u:'بسته' },
+      { n:'گلاب', c:'pantry', e:'🌹', u:'بطری' }, { n:'سس مایونز', c:'pantry', e:'🫙', u:'شیشه' },
+      { n:'سس کچاپ', c:'pantry', e:'🍅', u:'بطری' }, { n:'آبلیمو و آبغوره', c:'pantry', e:'🍋', u:'بطری' },
+      { n:'سرکه', c:'pantry', e:'🍾', u:'بطری' }, { n:'خیارشور و ترشی', c:'pantry', e:'🥒', u:'شیشه' },
+      { n:'زیتون', c:'pantry', e:'🫒', u:'شیشه' }, { n:'سویا', c:'pantry', e:'🫘', u:'بسته' },
+      { n:'زرشک و کشمش', c:'pantry', e:'🍒', u:'بسته' }, { n:'گردو', c:'pantry', e:'🌰', u:'کیلو' },
+      { n:'خرما', c:'pantry', e:'🌴', u:'بسته' }, { n:'لیموعمانی و آلو', c:'pantry', e:'🍋', u:'بسته' },
+
+      // 6. نوشیدنی و تنقلات (17)
+      { n:'چای خشک', c:'snacks', e:'🍵', u:'بسته' }, { n:'چای کیسه‌ای و دمنوش', c:'snacks', e:'🍵', u:'بسته' },
+      { n:'قند', c:'snacks', e:'🧊', u:'بسته' }, { n:'نبات', c:'snacks', e:'🍬', u:'بسته' },
+      { n:'قهوه و نسکافه', c:'snacks', e:'☕', u:'بسته' }, { n:'آب معدنی', c:'snacks', e:'💧', u:'بسته' },
+      { n:'نوشابه', c:'snacks', e:'🥤', u:'بطری' }, { n:'دلستر', c:'snacks', e:'🍺', u:'بطری' },
+      { n:'آبمیوه', c:'snacks', e:'🧃', u:'بسته' }, { n:'شربت', c:'snacks', e:'🧃', u:'بطری' },
+      { n:'بیسکویت', c:'snacks', e:'🍪', u:'بسته' }, { n:'کیک و کلوچه', c:'snacks', e:'🧁', u:'بسته' },
+      { n:'چیپس و پفک', c:'snacks', e:'🍿', u:'بسته' }, { n:'آجیل و تخمه', c:'snacks', e:'🥜', u:'کیلو' },
+      { n:'پسته و بادام', c:'snacks', e:'🥜', u:'کیلو' }, { n:'شکلات و کاکائو', c:'snacks', e:'🍫', u:'بسته' },
+      { n:'بستنی', c:'snacks', e:'🍦', u:'عدد' },
+
+      // 7. شوینده و بهداشتی (25)
+      { n:'مایع ظرفشویی', c:'cleaning', e:'🧴', u:'بطری' }, { n:'قرص و ژل ظرفشویی', c:'cleaning', e:'🫧', u:'بسته' },
+      { n:'مایع دستشویی', c:'cleaning', e:'🧼', u:'بطری' }, { n:'پودر لباسشویی', c:'cleaning', e:'🫧', u:'بسته' },
+      { n:'مایع لباسشویی', c:'cleaning', e:'🫧', u:'بطری' }, { n:'نرم‌کننده لباس', c:'cleaning', e:'🫧', u:'بطری' },
+      { n:'شامپو سر', c:'cleaning', e:'🧴', u:'بطری' }, { n:'شامپو بدن و صابون', c:'cleaning', e:'🧼', u:'عدد' },
+      { n:'شامپو بچه', c:'cleaning', e:'🧴', u:'بطری' }, { n:'خمیردندان', c:'cleaning', e:'🪥', u:'عدد' },
+      { n:'مسواک و نخ دندان', c:'cleaning', e:'🪥', u:'عدد' }, { n:'دستمال کاغذی', c:'cleaning', e:'🧻', u:'بسته' },
+      { n:'دستمال حوله‌ای آشپزخانه', c:'cleaning', e:'🧻', u:'بسته' }, { n:'دستمال توالت', c:'cleaning', e:'🧻', u:'بسته' },
+      { n:'دستمال مرطوب', c:'cleaning', e:'🧻', u:'بسته' }, { n:'کیسه زباله', c:'cleaning', e:'🗑️', u:'بسته' },
+      { n:'کیسه فریزر', c:'cleaning', e:'🛍️', u:'بسته' }, { n:'سفره یکبارمصرف', c:'cleaning', e:'🧻', u:'بسته' },
+      { n:'اسکاچ و سیم ظرفشویی', c:'cleaning', e:'🧽', u:'عدد' }, { n:'دستکش ظرفشویی', c:'cleaning', e:'🧤', u:'عدد' },
+      { n:'سفیدکننده (وایتکس)', c:'cleaning', e:'🧴', u:'بطری' }, { n:'شیشه‌پاک‌کن', c:'cleaning', e:'🪟', u:'بطری' },
+      { n:'جرم‌گیر سرویس', c:'cleaning', e:'🧴', u:'بطری' }, { n:'خوشبوکننده هوا', c:'cleaning', e:'🌸', u:'عدد' },
+      { n:'لوازم بهداشتی کودک / پوشک', c:'cleaning', e:'👶', u:'بسته' },
+
+      // 8. داروخانه و لوازم خانه (14)
+      { n:'مسکن و استامینوفن', c:'other', e:'💊', u:'ورق' }, { n:'قرص سرماخوردگی', c:'other', e:'💊', u:'ورق' },
+      { n:'ویتامین و شربت', c:'other', e:'💊', u:'عدد' }, { n:'چسب زخم و گاز', c:'other', e:'🩹', u:'بسته' },
+      { n:'الکل و ضدعفونی', c:'other', e:'🧴', u:'بطری' }, { n:'باتری قلمی و نیم‌قلمی', c:'other', e:'🔋', u:'بسته' },
+      { n:'لامپ', c:'other', e:'💡', u:'عدد' }, { n:'فویل آلومینیوم', c:'other', e:'📦', u:'عدد' },
+      { n:'سلفون', c:'other', e:'📦', u:'عدد' }, { n:'کاغذ روغنی', c:'other', e:'📦', u:'عدد' },
+      { n:'کبریت و فندک', c:'other', e:'🔥', u:'بسته' }, { n:'چسب نواری', c:'other', e:'📦', u:'عدد' },
+      { n:'نخ و سوزن', c:'other', e:'🧵', u:'بسته' }, { n:'کیسه جاروبرقی', c:'other', e:'🧹', u:'بسته' }
+    ];
+
+    const STORAGE_KEY = 'hamsabad_state_v2';
+    const LOCAL_PREF_KEY = 'hamsabad_prefs_v2';
+
+    let state = {
+      isSeed: true,
+      lists: [],
+      items: [],
+      freq: {},
+      receipts: [] // Archived shopping trip totals
+    };
+
+    let prefs = {
+      activeListId: 'list_daily',
+      role: null, // 'me' | 'spouse'
+      myName: 'من',
+      spouseName: 'بانوی خونه',
+      theme: 'light',
+      viewMode: 'list',
+      showBudget: false, // Enabled automatically if user picks 'me' on welcome, or toggleable anytime!
+      showAuthor: true,
+      partnerChime: true,
+      haptic: true,
+      cloud: {
+        enabled: false,
+        engine: 'gist',
+        gistToken: '',
+        gistId: '',
+        lastEtag: '',
+        dirty: false
+      },
+      lastSyncAt: 0
+    };
+
+    let currentTab = 'list';
+    let activeFilter = 'all'; // 'all' | 'urgent' | 'spouse'
+    let catalogCat = 'all';
+    let collapsedCats = {};
+    let completedCollapsed = false;
+    let syncTimer = null;
+    let pollInterval = null;
+    let isSyncing = false;
+    let localMutationSeq = 0;
+    let needsResync = false;
+    let sharedAudioCtx = null;
+    let deferredInstallPrompt = null;
+    let toastTimeout = null;
+    let selectedNewListEmoji = '🛒';
+
+    /* ==================== UTILITIES ==================== */
+    const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+
+    function toEnDigits(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+
+    function toFaDigits(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    function formatToman(num, full = false) {
+      const n = Math.round(Number(num) || 0);
+      if (n <= 0) return '';
+      return toFaDigits(n.toLocaleString('en-US')) + (full ? ' تومان' : ' ت');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function vibrate(ms = 18) {
+      if (prefs.haptic && navigator.vibrate) {
+        try { navigator.vibrate(ms); } catch (e) {}
+      }
+    }
+
+    function safeStorageSet(key, val) {
+      try { localStorage.setItem(key, val); } catch (e) { console.warn('Storage full:', e); }
+    }
+
+    function playGentleChime() {
+      if (!prefs.partnerChime) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+        const ctx = sharedAudioCtx;
+        const now = ctx.currentTime;
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.11);
+          gain.gain.setValueAtTime(0.001, now + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + i * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.32);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.11);
+          osc.stop(now + i * 0.11 + 0.35);
+        });
+      } catch (e) {}
+    }
+
+    function showToast(msg, actionLabel = null, actionFn = null) {
+      const el = document.getElementById('toastEl');
+      const msgEl = document.getElementById('toastMsg');
+      const btn = document.getElementById('toastActionBtn');
+      msgEl.textContent = msg;
+      if (actionLabel && actionFn) {
+        btn.style.display = 'inline-block';
+        btn.textContent = actionLabel;
+        btn.onclick = () => { actionFn(); el.classList.remove('show'); };
+      } else {
+        btn.style.display = 'none';
+      }
+      el.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove('show'), 3800);
+    }
+
+    function encodeB64Url(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeB64Url(str) {
+      const pad = str.length % 4 === 0 ? '' : '='.repeat(4 - (str.length % 4));
+      const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/') + pad);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function getCategoryMeta(catId) {
+      return CATEGORIES.find(c => c.id === catId) || CATEGORIES[CATEGORIES.length - 1];
+    }
+
+    function normalizeFa(str) {
+      return String(str || '')
+        .replace(/ي/g, 'ی')
+        .replace(/ك/g, 'ک')
+        .replace(/\u200c+/g, '\u200c')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    // Space & half-space insensitive comparison key (so "تخم مرغ" == "تخم‌مرغ", "سیب زمینی" == "سیب‌زمینی")
+    function searchKey(str) {
+      return normalizeFa(str)
+        .replace(/[آأإ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/^نون(?=[\s\u200c]|$)/, 'نان')
+        .replace(/[\s\u200cـ]+/g, '');
+    }
+
+    function findBestCatalogMatch(name) {
+      const k = searchKey(name);
+      if (!k) return null;
+      const exact = CATALOG.find(it => searchKey(it.n) === k);
+      if (exact) return exact;
+      const contains = CATALOG.filter(it => k.includes(searchKey(it.n))).sort((a, b) => searchKey(b.n).length - searchKey(a.n).length);
+      if (contains.length) return contains[0];
+      if (k.length >= 3) {
+        const sub = CATALOG.find(it => searchKey(it.n).includes(k));
+        if (sub) return sub;
+      }
+      return null;
+    }
+
+    function guessItemEmoji(name, catId) {
+      const found = findBestCatalogMatch(name);
+      if (found) return found.e;
+      return getCategoryMeta(catId).icon;
+    }
+
+    /* ==================== SMART PERSIAN NLP PARSER v2.1 ==================== */
+    function guessCategory(name) {
+      const found = findBestCatalogMatch(name);
+      if (found) return found.c;
+      const t = normalizeFa(name).replace(/^نون\b/, 'نان');
+
+      const rules = [
+        ['produce',  /گوجه|خیار|سیب|پیاز|سیر|هویج|فلفل|بادمجان|کدو|کاهو|سبزی|قارچ|لیمو|نارنج|موز|پرتقال|نارنگی|انار|هندوانه|خربزه|طالبی|انگور|توت|کیوی|تره|جعفری|گشنیز|نعنا|کلم|بروکلی|شلغم|چغندر|میوه|آلبالو|گیلاس|هلو|شلیل|زردآلو|گلابی|خرمالو|لوبیا سبز|نخودفرنگی/],
+        ['dairy',    /شیر|ماست|پنیر|کره|خامه|دوغ|کشک|تخم\u200c?مرغ|عسل|مربا|ارده|شیره|حلوا|صبحانه|لبنی/],
+        ['protein',  /مرغ|گوشت|ماهی|میگو|(?:^|\s)تن(?:\s|$)|تن ماهی|سوسیس|کالباس|همبرگر|ناگت|بوقلمون|جگر|فیله|سینه|(?:^|\s)ران(?:\s|$)|کباب|چرخ\u200c?کرده/],
+        ['bakery',   /نان|نون|سنگک|بربری|لواش|تافتون|تست|باگت|کیک|شیرینی|پیراشکی|شیرمال/],
+        ['pantry',   /برنج|روغن|(?:^|\s)رب(?:\s|$)|رب گوجه|رب انار|ماکارونی|لازانیا|رشته|عدس|لپه|لوبیا|نخود|ماش|بلغور|جو پرک|آرد|شکر|نمک|ادویه|زردچوبه|دارچین|زعفران|گلاب|سس|آبلیمو|آبغوره|سرکه|خیارشور|ترشی|زیتون|سویا|زرشک|کشمش|گردو|خرما|پاستا|کنسرو|آلو|(?:^|\s)هل(?:\s|$)/],
+        ['snacks',   /چای|دمنوش|قند|نبات|قهوه|نسکافه|آب معدنی|نوشابه|دلستر|آبمیوه|بیسکویت|کلوچه|چیپس|پفک|آجیل|تخمه|پسته|بادام|شکلات|کاکائو|بستنی|پاستیل|شربت/],
+        ['cleaning', /مایع|پودر|شامپو|صابون|خمیردندان|مسواک|نخ دندان|دستمال|کیسه زباله|کیسه فریزر|سفره|اسکاچ|وایتکس|سفیدکننده|شیشه\u200c?پاک|جرم\u200c?گیر|نرم\u200c?کننده|شوینده|دستکش|خوشبو|پوشک|نوار بهداشتی|(?:^|\s)پد(?:\s|$)/],
+        ['other',    /قرص|دارو|مسکن|استامینوفن|ویتامین|چسب|الکل|ضدعفونی|باتری|لامپ|فویل|سلفون|کاغذ روغنی|کبریت|فندک|(?:^|\s)نخ(?:\s|$)|سوزن|جاروبرقی/]
+      ];
+      for (const [cat, rx] of rules) {
+        if (rx.test(t)) return cat;
+      }
+      return 'other';
+    }
+
+    function lookupCatalogUnit(name) {
+      const found = findBestCatalogMatch(name);
+      return found ? found.u : 'عدد';
+    }
+
+    function parseSmartInput(raw) {
+      let text = normalizeFa(toEnDigits(raw));
+      if (!text) return null;
+
+      // Spoken Persian patterns like "دو کیلو و نیم" -> "2.5 کیلو", "یک کیلو و نیم" -> "1.5 کیلو"
+      const fracMap = { 'یک': '1.5', 'یه': '1.5', '1': '1.5', 'دو': '2.5', '2': '2.5', 'سه': '3.5', '3': '3.5', 'چهار': '4.5', '4': '4.5' };
+      text = text.replace(/(^|\s)(یک|یه|1|دو|2|سه|3|چهار|4)\s+(کیلوگرم|کیلو|لیتر)\s+و\s+نیم(?=\s|$)/g, (m, sp, num, u) => `${sp}${fracMap[num]} ${u}`);
+      // Spoken Persian fraction & number words before units
+      text = text.replace(/(^|\s)(یک و نیم|یه و نیم)(?=\s+(?:کیلوگرم|کیلو|گرم|عدد|تا|دونه|بسته|بطری|شانه|شونه|دسته|قالب|قوطی|لیتر|کیسه|شیشه|ورق))/g, '$11.5');
+      text = text.replace(/(^|\s)(دو و نیم)(?=\s+(?:کیلوگرم|کیلو|گرم|عدد|تا|دونه|بسته|بطری|شانه|شونه|دسته|قالب|قوطی|لیتر|کیسه|شیشه|ورق))/g, '$12.5');
+      text = text.replace(/(^|\s)(سه و نیم)(?=\s+(?:کیلوگرم|کیلو|گرم|عدد|تا|دونه|بسته|بطری|شانه|شونه|دسته|قالب|قوطی|لیتر|کیسه|شیشه|ورق))/g, '$13.5');
+      const wordNums = { 'نیم': '0.5', 'نصف': '0.5', 'یک': '1', 'یه': '1', 'دو': '2', 'سه': '3', 'چهار': '4', 'پنج': '5', 'شش': '6', 'هفت': '7', 'هشت': '8', 'ده': '10' };
+      text = text.replace(/(^|\s)(نیم|نصف|یک|یه|دو|سه|چهار|پنج|شش|هفت|هشت|ده)(?=\s+(?:کیلوگرم|کیلو|گرم|عدد|تا|دونه|بسته|بطری|شانه|شونه|دسته|قالب|قوطی|لیتر|کیسه|شیشه|ورق))/g, (m, sp, w) => sp + wordNums[w]);
+
+      let urgent = false;
+      if (/^(فوری|واجب|مهم|!)\s+|\s+(فوری|واجب|!)$|!+/.test(text)) {
+        urgent = true;
+        text = text.replace(/(^|\s)(فوری|واجب|مهم)(\s|$)/g, ' ').replace(/!/g, '').replace(/\s+/g, ' ').trim();
+      }
+
+      let qty = '1';
+      let unit = null;
+
+      const unitList = 'کیلوگرم|کیلو|گرم|عدد|تا|دونه|بسته|بطری|شانه|شونه|دسته|قالب|قوطی|لیتر|کیسه|جفت|شیشه|ورق|تخته';
+      const rxUnit = new RegExp(`(?:^|\\s)(\\d+(?:[./]\\d+)?)\\s*(${unitList})(?:\\s|$)`);
+      const m1 = text.match(rxUnit);
+      if (m1) {
+        qty = m1[1].replace('/', '.');
+        const uRaw = m1[2];
+        unit = (uRaw === 'تا' || uRaw === 'دونه') ? 'عدد'
+             : (uRaw === 'کیلوگرم' ? 'کیلو'
+             : (uRaw === 'شونه' ? 'شانه' : uRaw));
+        text = text.replace(m1[0], ' ').replace(/\s+/g, ' ').trim();
+      } else {
+        const mEnd = text.match(/\s+(\d+(?:[./]\d+)?)$/);
+        const mStart = text.match(/^(\d+(?:[./]\d+)?)\s+/);
+        if (mEnd) {
+          qty = mEnd[1].replace('/', '.');
+          text = text.replace(mEnd[0], '').trim();
+        } else if (mStart) {
+          qty = mStart[1].replace('/', '.');
+          text = text.replace(mStart[0], '').trim();
+        }
+      }
+
+      if (!text) return null;
+      if (!unit) unit = lookupCatalogUnit(text);
+      const category = guessCategory(text);
+      return { name: text, qty, unit, category, urgent };
+    }
+
+    /* ==================== STATE & SEED-DATA PROTECTION ==================== */
+    function initSeedData() {
+      // Epoch 1 for default seed lists so ANY real edit on either phone always wins!
+      state = {
+        isSeed: true,
+        lists: [
+          { id: 'list_daily',   name: 'خرید روزانه',   icon: '🛒', updatedAt: 1, deleted: false },
+          { id: 'list_produce', name: 'میوه و تره‌بار', icon: '🍎', updatedAt: 1, deleted: false },
+          { id: 'list_hyper',   name: 'هایپرمارکت',    icon: '🏬', updatedAt: 1, deleted: false },
+          { id: 'list_home',    name: 'نیازهای خانه',  icon: '🏠', updatedAt: 1, deleted: false }
+        ],
+        items: [
+          { id: 'seed_1', listId: 'list_daily', name: 'نان سنگک', qty: '2', unit: 'عدد', category: 'bakery', note: 'کنجدی و برشته', price: 0, urgent: true, checked: false, addedBy: 'spouse', createdAt: 4, updatedAt: 4, deleted: false },
+          { id: 'seed_2', listId: 'list_daily', name: 'شیر', qty: '2', unit: 'بطری', category: 'dairy', note: 'کم‌چرب پگاه', price: 0, urgent: false, checked: false, addedBy: 'spouse', createdAt: 3, updatedAt: 3, deleted: false },
+          { id: 'seed_3', listId: 'list_daily', name: 'گوجه‌فرنگی', qty: '1.5', unit: 'کیلو', category: 'produce', note: 'سفت و قرمز', price: 0, urgent: false, checked: false, addedBy: 'me', createdAt: 2, updatedAt: 2, deleted: false },
+          { id: 'seed_4', listId: 'list_daily', name: 'تخم‌مرغ', qty: '1', unit: 'شانه', category: 'dairy', note: '', price: 0, urgent: false, checked: false, addedBy: 'me', createdAt: 1, updatedAt: 1, deleted: false }
+        ],
+        freq: { 'شیر': 5, 'نان سنگک': 5, 'گوجه‌فرنگی': 4, 'تخم‌مرغ': 4, 'خیار': 3, 'ماست ساده': 3, 'سیب‌زمینی': 3, 'پیاز': 3 },
+        receipts: []
+      };
+    }
+
+    function loadAll() {
+      try {
+        // Migrate gracefully from v1 if present
+        const rawPrefs = localStorage.getItem(LOCAL_PREF_KEY) || localStorage.getItem('hamsabad_local_prefs_v1');
+        if (rawPrefs) {
+          const parsed = JSON.parse(rawPrefs);
+          prefs = { ...prefs, ...parsed, cloud: { ...prefs.cloud, ...(parsed.cloud || {}) } };
+        }
+      } catch (e) {}
+
+      try {
+        const rawState = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('hamsabad_state_v1');
+        if (rawState) {
+          const parsed = JSON.parse(rawState);
+          if (parsed && Array.isArray(parsed.lists) && parsed.lists.length > 0) {
+            state = {
+              isSeed: !!parsed.isSeed,
+              lists: parsed.lists,
+              items: parsed.items || [],
+              freq: parsed.freq || {},
+              receipts: parsed.receipts || []
+            };
+          } else {
+            initSeedData();
+          }
+        } else {
+          initSeedData();
+        }
+      } catch (e) {
+        initSeedData();
+      }
+
+      ensureValidActiveList();
+    }
+
+    function ensureValidActiveList() {
+      const activeLists = state.lists.filter(l => !l.deleted);
+      if (!activeLists.length) {
+        state.lists.push({ id: 'list_daily', name: 'خرید روزانه', icon: '🛒', updatedAt: Date.now(), deleted: false });
+      }
+      if (!state.lists.some(l => !l.deleted && l.id === prefs.activeListId)) {
+        prefs.activeListId = state.lists.find(l => !l.deleted).id;
+      }
+    }
+
+    function savePrefs() {
+      safeStorageSet(LOCAL_PREF_KEY, JSON.stringify(prefs));
+    }
+
+    function saveState(scheduleCloud = true, markRealEdit = true) {
+      if (markRealEdit) {
+        if (state.isSeed) state.isSeed = false;
+        localMutationSeq++;
+        if (prefs.cloud.enabled) {
+          prefs.cloud.dirty = true;
+          savePrefs();
+        }
+      }
+      safeStorageSet(STORAGE_KEY, JSON.stringify(state));
+      if (scheduleCloud && prefs.cloud.enabled) {
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => syncNow(false), 850);
+      }
+    }
+
+    /* ==================== CRDT-STYLE SMART MERGE ==================== */
+    function mergeStates(local, remote) {
+      if (!remote || !Array.isArray(remote.lists)) return local;
+
+      // If local device only has untouched demo seed data, adopt remote family data cleanly
+      if (local.isSeed && !remote.isSeed) {
+        return {
+          isSeed: false,
+          lists: remote.lists,
+          items: remote.items || [],
+          freq: remote.freq || {},
+          receipts: remote.receipts || []
+        };
+      }
+
+      const now = Date.now();
+      const thirtyDays = 30 * 24 * 60 * 60 * 1000;
+      const remoteHasReal = !remote.isSeed && (remote.items || []).some(it => !String(it.id).startsWith('seed_'));
+
+      const listMap = new Map();
+      (local.lists || []).forEach(l => listMap.set(l.id, l));
+      (remote.lists || []).forEach(r => {
+        const l = listMap.get(r.id);
+        if (!l || (r.updatedAt || 0) > (l.updatedAt || 0)) listMap.set(r.id, r);
+      });
+
+      const itemMap = new Map();
+      (local.items || []).forEach(it => {
+        // Never allow leftover local demo seed items to pollute a real remote family list
+        if (remoteHasReal && String(it.id).startsWith('seed_')) return;
+        itemMap.set(it.id, it);
+      });
+      (remote.items || []).forEach(r => {
+        const l = itemMap.get(r.id);
+        if (!l || (r.updatedAt || 0) > (l.updatedAt || 0)) itemMap.set(r.id, r);
+      });
+
+      const freq = { ...(local.freq || {}) };
+      Object.entries(remote.freq || {}).forEach(([k, v]) => {
+        freq[k] = Math.max(freq[k] || 0, v || 0);
+      });
+
+      // Merge receipts with soft-delete support
+      const receiptMap = new Map();
+      (local.receipts || []).forEach(rc => receiptMap.set(rc.id, rc));
+      (remote.receipts || []).forEach(rc => {
+        const l = receiptMap.get(rc.id);
+        if (!l || (rc.updatedAt || rc.date || 0) > (l.updatedAt || l.date || 0)) {
+          receiptMap.set(rc.id, rc);
+        }
+      });
+
+      const mergedLists = Array.from(listMap.values()).filter(l => !l.deleted || (now - (l.updatedAt || 0) < thirtyDays));
+      const mergedItems = Array.from(itemMap.values()).filter(it => !it.deleted || (now - (it.updatedAt || 0) < thirtyDays));
+      const mergedReceipts = Array.from(receiptMap.values())
+        .filter(rc => !rc.deleted || (now - (rc.updatedAt || rc.date || 0) < thirtyDays))
+        .sort((a, b) => (b.date || 0) - (a.date || 0))
+        .slice(0, 80);
+
+      if (!mergedLists.some(l => !l.deleted)) {
+        mergedLists.push({ id: 'list_daily', name: 'خرید روزانه', icon: '🛒', updatedAt: now, deleted: false });
+      }
+
+      return { isSeed: false, lists: mergedLists, items: mergedItems, freq, receipts: mergedReceipts };
+    }
+
+    /* ==================== LIVE GITHUB GIST SYNC ENGINE (ETAG + QUEUE) ==================== */
+    function updateSyncIndicator(status, text) {
+      const dot = document.getElementById('headerSyncDot');
+      const lbl = document.getElementById('headerSyncText');
+      const btn = document.getElementById('quickSyncBtn');
+      dot.className = 'sync-dot ' + (status === 'ok' ? 'ok' : status === 'syncing' ? 'syncing' : status === 'err' ? 'err' : '');
+      lbl.textContent = text;
+      btn.classList.toggle('spinning', status === 'syncing');
+    }
+
+    function formatRelativeSyncTime() {
+      if (!prefs.lastSyncAt) return 'لحظاتی پیش';
+      const diffSec = Math.max(0, Math.floor((Date.now() - prefs.lastSyncAt) / 1000));
+      if (diffSec < 25) return 'هم‌اکنون به‌روز';
+      if (diffSec < 60) return toFaDigits(diffSec) + ' ثانیه پیش';
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return toFaDigits(mins) + ' دقیقه پیش';
+      return new Date(prefs.lastSyncAt).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function explainGitHubError(status) {
+      if (status === 401) return 'توکن گیت‌هاب اشتباه یا منقضی شده است (کد ۴۰۱)';
+      if (status === 403) return 'توکن مجوز gist ندارد یا محدودیت درخواست فعال شده (کد ۴۰۳)';
+      if (status === 404) return 'شناسه Gist پیدا نشد؛ کادر شناسه را خالی بگذارید تا خودکار ساخته شود (کد ۴۰۴)';
+      return 'خطای ارتباط با گیت‌هاب (کد ' + status + ')';
+    }
+
+    async function fetchRemoteState(forceNoEtag = false) {
+      const c = prefs.cloud;
+      const headers = {
+        'Authorization': `Bearer ${c.gistToken}`,
+        'Accept': 'application/vnd.github+json'
+      };
+      if (!forceNoEtag && c.lastEtag) {
+        headers['If-None-Match'] = c.lastEtag;
+      }
+      const res = await fetch(`https://api.github.com/gists/${c.gistId}`, {
+        headers,
+        cache: 'no-store'
+      });
+
+      if (res.status === 304) {
+        return { notModified: true, data: null };
+      }
+      if (!res.ok) throw new Error(explainGitHubError(res.status));
+
+      const etag = res.headers.get('ETag') || '';
+      if (etag) {
+        prefs.cloud.lastEtag = etag;
+        savePrefs();
+      }
+
+      const data = await res.json();
+      const file = data.files && data.files['hamsabad.json'];
+      if (!file) return { notModified: false, data: null };
+
+      // Handle GitHub truncated files (>1MB safety)
+      if (file.truncated && file.raw_url) {
+        const rawRes = await fetch(file.raw_url, { cache: 'no-store' });
+        if (!rawRes.ok) throw new Error('خطا در دریافت فایل کامل از گیت‌هاب');
+        return { notModified: false, data: await rawRes.json() };
+      }
+      if (!file.content) return { notModified: false, data: null };
+      try {
+        return { notModified: false, data: JSON.parse(file.content) };
+      } catch (parseErr) {
+        throw new Error('ساختار فایل داخل Gist نامعتبر است');
+      }
+    }
+
+    async function pushRemoteState(payload) {
+      const c = prefs.cloud;
+      const cleanPayload = { ...payload, isSeed: false };
+      const res = await fetch(`https://api.github.com/gists/${c.gistId}`, {
+        method: 'PATCH',
+        headers: {
+          'Authorization': `Bearer ${c.gistToken}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          files: { 'hamsabad.json': { content: JSON.stringify(cleanPayload) } }
+        })
+      });
+      if (!res.ok) throw new Error(explainGitHubError(res.status));
+      const etag = res.headers.get('ETag') || '';
+      if (etag) {
+        prefs.cloud.lastEtag = etag;
+        savePrefs();
+      }
+    }
+
+    function detectPartnerAdditions(prevState, nextState) {
+      if (prevState.isSeed) return [];
+      const myRole = prefs.role || 'me';
+      const prevIds = new Set((prevState.items || []).filter(i => !i.deleted && !i.checked).map(i => i.id));
+      return (nextState.items || []).filter(i =>
+        !i.deleted && !i.checked && !prevIds.has(i.id) && i.addedBy && i.addedBy !== myRole
+      );
+    }
+
+    async function syncNow(manual = false) {
+      if (!prefs.cloud.enabled) {
+        if (manual) {
+          switchTab('sync');
+          showToast('ابتدا اتصال ثابت گیت‌هاب را فعال کنید');
+        }
+        return;
+      }
+      if (isSyncing) {
+        needsResync = true;
+        return;
+      }
+      if (!navigator.onLine) {
+        updateSyncIndicator('err', 'آفلاین (ذخیره در گوشی)');
+        if (manual) showToast('اینترنت قطع است؛ پس از وصل شدن خودکار همگام می‌شود');
+        return;
+      }
+
+      isSyncing = true;
+      needsResync = false;
+      const hadDirty = !!prefs.cloud.dirty;
+      const snapshotSeq = localMutationSeq;
+      if (manual || hadDirty) updateSyncIndicator('syncing', 'در حال همگام‌سازی...');
+
+      try {
+        const fetched = await fetchRemoteState(manual || hadDirty);
+
+        if (fetched.notModified && !hadDirty) {
+          prefs.lastSyncAt = Date.now();
+          savePrefs();
+          updateSyncIndicator('ok', 'متصل • ' + formatRelativeSyncTime());
+          if (manual) showToast('✅ لیست کاملاً به‌روز است!');
+        } else {
+          const remote = fetched.data;
+          const prevSnapshot = state;
+          const beforeStr = JSON.stringify(state);
+          const merged = mergeStates(state, remote);
+          const mergedStr = JSON.stringify(merged);
+          const remoteStr = remote ? JSON.stringify(remote) : '';
+
+          const partnerNew = detectPartnerAdditions(prevSnapshot, merged);
+
+          if (mergedStr !== beforeStr) {
+            state = merged;
+            ensureValidActiveList();
+            saveState(false, false);
+            renderAll();
+          }
+
+          if (hadDirty || mergedStr !== remoteStr) {
+            await pushRemoteState(merged);
+            // Only clear dirty flag if no new local edits happened mid-flight!
+            if (localMutationSeq === snapshotSeq) {
+              prefs.cloud.dirty = false;
+              savePrefs();
+            } else {
+              needsResync = true;
+            }
+          }
+
+          prefs.lastSyncAt = Date.now();
+          savePrefs();
+          updateSyncIndicator('ok', 'متصل • ' + formatRelativeSyncTime());
+          if (currentTab === 'sync') renderSyncPanel();
+
+          if (partnerNew.length > 0) {
+            playGentleChime();
+            vibrate(25);
+            const partnerName = (prefs.role === 'spouse') ? prefs.myName : prefs.spouseName;
+            const preview = partnerNew.slice(0, 2).map(x => `«${x.name}»`).join(' و ');
+            const more = partnerNew.length > 2 ? ` و ${toFaDigits(partnerNew.length - 2)} مورد دیگر` : '';
+            showToast(`💛 ${partnerName} ${preview}${more} را اضافه کرد!`);
+          } else if (manual) {
+            showToast('✅ هر دو گوشی کاملاً همگام شدند!');
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        updateSyncIndicator('err', 'خطا در اتصال گیت‌هاب');
+        if (manual) showToast('❌ ' + (err.message || 'خطا در ارتباط با گیت‌هاب'));
+      } finally {
+        isSyncing = false;
+        if (needsResync) {
+          needsResync = false;
+          setTimeout(() => syncNow(false), 450);
+        }
+      }
+    }
+
+    function triggerManualSync() {
+      vibrate(15);
+      syncNow(true);
+    }
+
+    async function saveAndConnectCloud() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      let gistId = document.getElementById('gistIdInput').value.trim();
+      if (!token) {
+        showToast('لطفاً توکن دسترسی گیت‌هاب را وارد کنید');
+        return;
+      }
+      const btn = document.getElementById('connectCloudBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ در حال اتصال و ساخت فضای خصوصی...';
+      updateSyncIndicator('syncing', 'در حال اتصال به گیت‌هاب...');
+
+      try {
+        if (!gistId) {
+          const initialPayload = { ...state, isSeed: false };
+          const res = await fetch('https://api.github.com/gists', {
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Accept': 'application/vnd.github+json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              description: 'HamSabad Private Family Shopping List',
+              public: false,
+              files: { 'hamsabad.json': { content: JSON.stringify(initialPayload) } }
+            })
+          });
+          if (!res.ok) throw new Error(explainGitHubError(res.status));
+          const created = await res.json();
+          gistId = created.id;
+          document.getElementById('gistIdInput').value = gistId;
+          state.isSeed = false;
+          saveState(false, false);
+        }
+
+        prefs.cloud = { enabled: true, engine: 'gist', gistToken: token, gistId, lastEtag: '', dirty: false };
+        savePrefs();
+        startAutoPoll();
+        await syncNow(true);
+        renderSyncPanel();
+        showToast('🎉 اتصال ثابت گیت‌هاب با موفقیت برقرار شد!');
+      } catch (err) {
+        updateSyncIndicator('err', 'خطا در اتصال گیت‌هاب');
+        showToast('❌ ' + (err.message || 'خطا در اتصال'));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔗 ذخیره و فعال‌سازی اتصال دائم';
+      }
+    }
+
+    function disconnectCloud() {
+      prefs.cloud.enabled = false;
+      prefs.cloud.lastEtag = '';
+      savePrefs();
+      stopAutoPoll();
+      updateSyncIndicator('', 'اتصال زنده خاموش (حالت محلی)');
+      renderSyncPanel();
+      showToast('اتصال ابری قطع شد (لیست فعلی در گوشی محفوظ است)');
+    }
+
+    function startAutoPoll() {
+      stopAutoPoll();
+      if (!prefs.cloud.enabled) return;
+      // Adaptive fast 10-second polling with ETag (0 bytes & 0 rate-limit when unchanged)
+      pollInterval = setInterval(() => {
+        if (document.visibilityState === 'visible' && navigator.onLine) {
+          syncNow(false);
+        }
+      }, 10000);
+    }
+
+    function stopAutoPoll() {
+      if (pollInterval) clearInterval(pollInterval);
+      pollInterval = null;
+    }
+
+    /* ==================== SECURE ONE-TAP SPOUSE PAIRING (#pair=...) ==================== */
+    function shareSpousePairingLink() {
+      if (!prefs.cloud.enabled) return;
+      const targetRole = (prefs.role === 'spouse') ? 'me' : 'spouse';
+      const payload = {
+        e: 'gist',
+        t: prefs.cloud.gistToken,
+        g: prefs.cloud.gistId,
+        r: targetRole,
+        mn: prefs.myName,
+        sn: prefs.spouseName
+      };
+      const code = encodeB64Url(payload);
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const textToShare = baseUrl.startsWith('http')
+        ? `🛒 سلام! برای اتصال مستقیم و دائمی لیست خرید «هم‌سبد» روی این لینک بزنید:\n${baseUrl}#pair=${code}`
+        : `HAMSABAD_PAIR:${code}`;
+
+      if (navigator.share) {
+        navigator.share({ title: 'اتصال دائمی به هم‌سبد', text: textToShare }).catch(() => {
+          copyToClipboard(textToShare);
+          showToast('💛 لینک اتصال کپی شد! در پیام‌رسان برای بانوی خونه بفرستید');
+        });
+      } else {
+        copyToClipboard(textToShare);
+        showToast('💛 لینک اتصال کپی شد! در پیام‌رسان برای بانوی خونه بفرستید');
+      }
+    }
+
+    function buildPlainTextList() {
+      const list = state.lists.find(l => l.id === prefs.activeListId && !l.deleted);
+      const items = state.items.filter(it => it.listId === prefs.activeListId && !it.deleted && !it.checked);
+      if (!items.length) return `🛒 لیست «${list?.name || 'خرید'}» فعلاً خالی است!`;
+
+      let lines = [`🛒 لیست ${list?.name || 'خرید'} (${toFaDigits(items.length)} قلم):`];
+      const byCat = {};
+      items.forEach(it => {
+        if (!byCat[it.category]) byCat[it.category] = [];
+        byCat[it.category].push(it);
+      });
+      CATEGORIES.forEach(cat => {
+        if (!byCat[cat.id]) return;
+        lines.push(`\n${cat.icon} ${cat.name}:`);
+        byCat[cat.id].forEach(it => {
+          const urg = it.urgent ? '🔥 ' : '▫️ ';
+          const q = (it.qty && (it.qty !== '1' || it.unit !== 'عدد')) ? ` (${toFaDigits(it.qty)} ${it.unit})` : '';
+          const nt = it.note ? ` — ${it.note}` : '';
+          lines.push(`${urg}${it.name}${q}${nt}`);
+        });
+      });
+      return lines.join('\n');
+    }
+
+    function copyPlainTextList() {
+      copyToClipboard(buildPlainTextList());
+      showToast('📝 متن مرتب لیست خرید کپی شد!');
+    }
+
+    function importFromPastedSync() {
+      const raw = document.getElementById('pasteSyncInput').value.trim();
+      if (!raw) { showToast('لینک یا کد را وارد کنید'); return; }
+      if (tryHandlePairOrSyncString(raw)) {
+        document.getElementById('pasteSyncInput').value = '';
+      } else {
+        showToast('❌ لینک اتصال یا کد معتبر پیدا نشد');
+      }
+    }
+
+    function tryHandlePairOrSyncString(str) {
+      const pairMatch = str.match(/(?:pair=|HAMSABAD_PAIR:)([A-Za-z0-9\-_]+)/);
+      if (pairMatch) {
+        try {
+          const p = decodeB64Url(pairMatch[1]);
+          if (p.e === 'gist' && p.t && p.g) {
+            prefs.cloud = { enabled: true, engine: 'gist', gistToken: p.t, gistId: p.g, lastEtag: '', dirty: false };
+            // Mark local untouched demo items cleanly as seed so remote family list takes over
+            if ((state.items || []).every(it => String(it.id).startsWith('seed_'))) {
+              state.isSeed = true;
+            }
+            if (p.r) {
+              prefs.role = p.r;
+              // Clean simple experience by default for spouse's phone
+              if (p.r === 'spouse') prefs.showBudget = false;
+            }
+            if (p.mn) prefs.myName = p.mn;
+            if (p.sn) prefs.spouseName = p.sn;
+            savePrefs();
+            document.getElementById('profileBanner').style.display = 'none';
+            startAutoPoll();
+            syncNow(true);
+            renderAll();
+            showToast('🎉 گوشی با موفقیت و به طور دائم به «هم‌سبد» متصل شد!');
+            return true;
+          }
+        } catch (e) { return false; }
+      }
+      return false;
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    /* ==================== CRUD OPERATIONS ==================== */
+    function addItem(name, opts = {}) {
+      const cleanName = normalizeFa(name);
+      if (!cleanName) return;
+      const now = Date.now();
+      const listId = opts.listId || prefs.activeListId;
+
+      // 1. Check if identical unchecked item already exists -> increment quantity
+      const nameKey = searchKey(cleanName);
+      const existingActive = state.items.find(it =>
+        !it.deleted && !it.checked && it.listId === listId && searchKey(it.name) === nameKey
+      );
+      if (existingActive && !opts.allowDuplicate) {
+        const curQty = parseFloat(toEnDigits(existingActive.qty)) || 1;
+        const addQty = parseFloat(toEnDigits(opts.qty || '1')) || 1;
+        existingActive.qty = String(Number((curQty + addQty).toFixed(2)));
+        if (opts.urgent) existingActive.urgent = true;
+        if (opts.note) existingActive.note = opts.note;
+        existingActive.updatedAt = now;
+        saveState();
+        renderAll();
+        vibrate(15);
+        showToast(`مقدار «${cleanName}» به ${toFaDigits(existingActive.qty)} ${existingActive.unit} رسید`);
+        return existingActive;
+      }
+
+      // 2. If identical item is in "bought" section -> reactivate cleanly instead of duplicating!
+      const existingBought = state.items.find(it =>
+        !it.deleted && it.checked && it.listId === listId && searchKey(it.name) === nameKey
+      );
+      if (existingBought) {
+        existingBought.checked = false;
+        existingBought.qty = opts.qty || '1';
+        existingBought.unit = opts.unit || existingBought.unit || lookupCatalogUnit(cleanName);
+        existingBought.urgent = !!opts.urgent;
+        if (opts.note) existingBought.note = opts.note;
+        existingBought.price = 0;
+        existingBought.addedBy = prefs.role || 'me';
+        existingBought.createdAt = now;
+        existingBought.updatedAt = now;
+        state.freq[cleanName] = (state.freq[cleanName] || 0) + 1;
+        saveState();
+        renderAll();
+        vibrate(15);
+        return existingBought;
+      }
+
+      const item = {
+        id: uid(),
+        listId,
+        name: cleanName,
+        qty: opts.qty || '1',
+        unit: opts.unit || lookupCatalogUnit(cleanName),
+        category: opts.category || guessCategory(cleanName),
+        note: opts.note || '',
+        price: opts.price || 0,
+        urgent: !!opts.urgent,
+        checked: false,
+        addedBy: prefs.role || 'me',
+        createdAt: now,
+        updatedAt: now,
+        deleted: false
+      };
+
+      state.items.unshift(item);
+      state.freq[cleanName] = (state.freq[cleanName] || 0) + 1;
+      saveState();
+      renderAll();
+      vibrate(15);
+      return item;
+    }
+
+    function handleQuickAdd() {
+      const input = document.getElementById('quickAddInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+      const parsed = parseSmartInput(raw);
+      if (!parsed) return;
+      addItem(parsed.name, parsed);
+      input.value = '';
+      renderSuggestions('');
+      input.focus();
+    }
+
+    function toggleCheckItem(itemId) {
+      const item = state.items.find(it => it.id === itemId);
+      if (!item) return;
+      item.checked = !item.checked;
+      item.updatedAt = Date.now();
+      saveState();
+      renderAll();
+      vibrate(item.checked ? 22 : 12);
+
+      if (item.checked) {
+        if (prefs.showBudget && !item.price) {
+          showToast(`✓ «${item.name}» خریداری شد`, '💰 ثبت قیمت', () => openQuickPrice(item.id));
+        } else {
+          showToast(`✓ «${item.name}» خریداری شد`, 'برگرداندن', () => {
+            item.checked = false;
+            item.updatedAt = Date.now();
+            saveState();
+            renderAll();
+          });
+        }
+      }
+    }
+
+    function archiveAndClearCompleted(saveToReceipts = false) {
+      const now = Date.now();
+      const target = state.items.filter(it => !it.deleted && it.listId === prefs.activeListId && it.checked);
+      if (!target.length) return;
+
+      const list = state.lists.find(l => l.id === prefs.activeListId);
+      const totalSpent = target.reduce((acc, it) => acc + (Number(it.price) || 0), 0);
+
+      let createdReceiptId = null;
+      if (saveToReceipts && totalSpent > 0) {
+        createdReceiptId = 'rc_' + now.toString(36);
+        state.receipts.unshift({
+          id: createdReceiptId,
+          date: now,
+          updatedAt: now,
+          deleted: false,
+          listName: list?.name || 'خرید',
+          total: totalSpent,
+          count: target.length,
+          items: target.map(it => ({
+            n: it.name,
+            q: it.qty,
+            u: it.unit,
+            p: Number(it.price) || 0
+          }))
+        });
+      }
+
+      target.forEach(it => { it.deleted = true; it.updatedAt = now; });
+      saveState();
+      renderAll();
+
+      const msg = (saveToReceipts && totalSpent > 0)
+        ? `🧾 فاکتور ${formatToman(totalSpent, true)} ثبت و لیست پاکسازی شد`
+        : `🧹 ${toFaDigits(target.length)} قلم خریداری‌شده پاکسازی شد`;
+
+      showToast(msg, 'برگرداندن', () => {
+        const undoNow = Date.now();
+        target.forEach(it => { it.deleted = false; it.updatedAt = undoNow; });
+        if (createdReceiptId) {
+          const rc = state.receipts.find(r => r.id === createdReceiptId);
+          if (rc) { rc.deleted = true; rc.updatedAt = undoNow; }
+        }
+        saveState();
+        renderAll();
+      });
+    }
+
+    /* ==================== FAST PRICE ENTRY MODAL (FOR HUSBAND'S PHONE) ==================== */
+    function openQuickPrice(itemId) {
+      const item = state.items.find(it => it.id === itemId);
+      if (!item) return;
+      document.getElementById('qpItemId').value = item.id;
+      document.getElementById('qpTitle').textContent = `💰 قیمت «${item.name}»`;
+      const qtyNum = parseFloat(toEnDigits(item.qty)) || 1;
+      document.getElementById('qpMeta').textContent = `مقدار: ${toFaDigits(item.qty)} ${item.unit}` + (item.note ? ` • ${item.note}` : '');
+      document.getElementById('qpTotalInput').value = item.price ? Number(item.price).toLocaleString('en-US') : '';
+      document.getElementById('qpUnitPriceInput').value = '';
+      document.getElementById('qpQtyMultiplier').textContent = `× ${toFaDigits(qtyNum)} ${item.unit}`;
+      document.getElementById('qpUnitCalcBox').style.display = (qtyNum !== 1) ? 'block' : 'none';
+      openModal('quickPriceModal');
+      setTimeout(() => document.getElementById('qpTotalInput').focus(), 200);
+    }
+
+    function calcFromUnitPrice(el) {
+      formatPriceInput(el);
+      const id = document.getElementById('qpItemId').value;
+      const item = state.items.find(it => it.id === id);
+      if (!item) return;
+      const unitPrice = parseInt(toEnDigits(el.value).replace(/[^\d]/g, ''), 10) || 0;
+      const qtyNum = parseFloat(toEnDigits(item.qty)) || 1;
+      const total = Math.round(unitPrice * qtyNum);
+      document.getElementById('qpTotalInput').value = total > 0 ? total.toLocaleString('en-US') : '';
+    }
+
+    function saveQuickPrice(alsoCheck) {
+      const id = document.getElementById('qpItemId').value;
+      const item = state.items.find(it => it.id === id);
+      if (!item) return;
+      const priceVal = parseInt(toEnDigits(document.getElementById('qpTotalInput').value).replace(/[^\d]/g, ''), 10) || 0;
+      item.price = priceVal;
+      if (alsoCheck) item.checked = true;
+      item.updatedAt = Date.now();
+      saveState();
+      renderAll();
+      closeModal('quickPriceModal');
+      vibrate(18);
+      showToast(priceVal > 0 ? `💰 قیمت ${formatToman(priceVal, true)} برای «${item.name}» ثبت شد` : 'قیمت پاک شد');
+    }
+
+    /* ==================== RECEIPTS HISTORY MODAL ==================== */
+    function openReceiptsModal() {
+      const list = (state.receipts || []).filter(r => !r.deleted);
+      const grandTotal = list.reduce((a, r) => a + (Number(r.total) || 0), 0);
+      document.getElementById('receiptsTotalSummary').textContent = list.length
+        ? `📊 مجموع ${toFaDigits(list.length)} خرید ثبت‌شده: ${formatToman(grandTotal, true)}`
+        : 'هنوز فاکتوری ذخیره نشده است.';
+
+      const wrap = document.getElementById('receiptsListContainer');
+      if (!list.length) {
+        wrap.innerHTML = `<p class="panel-desc" style="text-align:center; padding:18px 0;">پس از تیک زدن و درج قیمت اقلام، دکمه <strong>«🧾 ثبت فاکتور و پاکسازی»</strong> در پایین لیست را بزنید تا سابقه هزینه‌ها اینجا ذخیره شود.</p>`;
+      } else {
+        wrap.innerHTML = list.map(rc => {
+          const dStr = new Date(rc.date).toLocaleDateString('fa-IR', { year: 'numeric', month: 'short', day: 'numeric' });
+          const itemsStr = (rc.items || []).map(it =>
+            `${escapeHtml(it.n)}${it.p ? ` (${formatToman(it.p)})` : ''}`
+          ).join(' • ');
+          return `
+            <div class="receipt-card">
+              <div class="receipt-top">
+                <span>🛒 ${escapeHtml(rc.listName)} — ${dStr}</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="color:var(--primary);">${formatToman(rc.total, true)}</span>
+                  <button class="close-sheet" style="width:26px;height:26px;font-size:0.75rem;" onclick="deleteReceipt('${rc.id}')" title="حذف فاکتور">🗑️</button>
+                </div>
+              </div>
+              <div class="receipt-items">${itemsStr}</div>
+            </div>
+          `;
+        }).join('');
+      }
+      openModal('receiptsModal');
+    }
+
+    function deleteReceipt(rcId) {
+      const rc = (state.receipts || []).find(r => r.id === rcId);
+      if (!rc) return;
+      rc.deleted = true;
+      rc.updatedAt = Date.now();
+      saveState();
+      openReceiptsModal();
+      showToast('فاکتور حذف شد');
+    }
+
+    /* ==================== ITEM EDITOR MODAL ==================== */
+    function openItemEditor(itemId) {
+      const item = state.items.find(it => it.id === itemId);
+      if (!item) return;
+      document.getElementById('editItemId').value = item.id;
+      document.getElementById('editItemName').value = item.name;
+      document.getElementById('editItemQty').value = item.qty || '1';
+      document.getElementById('editItemUnit').value = item.unit || 'عدد';
+      document.getElementById('editItemNote').value = item.note || '';
+      document.getElementById('editItemPrice').value = item.price ? Number(item.price).toLocaleString('en-US') : '';
+      document.getElementById('editItemUrgent').checked = !!item.urgent;
+      document.getElementById('editPriceGroup').style.display = prefs.showBudget ? 'block' : 'none';
+
+      const authorName = item.addedBy === 'spouse' ? `💛 ${prefs.spouseName}` : `👤 ${prefs.myName}`;
+      const timeStr = (item.createdAt && item.createdAt > 1000000)
+        ? new Date(item.createdAt).toLocaleString('fa-IR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+        : 'مورد اولیه';
+      document.getElementById('editItemMetaBanner').innerHTML = `<span>ثبت توسط: <strong>${escapeHtml(authorName)}</strong></span><span>🕒 ${timeStr}</span>`;
+
+      renderEditUnitChips(item.unit || 'عدد');
+      renderEditCatChips(item.category || 'other');
+      renderEditListChips(item.listId || prefs.activeListId);
+      openModal('itemModal');
+    }
+
+    function renderEditListChips(selectedListId) {
+      const activeLists = state.lists.filter(l => !l.deleted);
+      const grp = document.getElementById('editMoveListGroup');
+      grp.style.display = activeLists.length > 1 ? 'block' : 'none';
+      const wrap = document.getElementById('editListChips');
+      wrap.dataset.selected = selectedListId;
+      wrap.innerHTML = activeLists.map(l => `
+        <button type="button" class="unit-chip ${l.id === selectedListId ? 'active' : ''}" onclick="renderEditListChips('${l.id}')">${l.icon} ${escapeHtml(l.name)}</button>
+      `).join('');
+    }
+
+    function renderEditUnitChips(selected) {
+      document.getElementById('editUnitChips').innerHTML = UNITS.map(u => `
+        <button type="button" class="unit-chip ${u === selected ? 'active' : ''}" onclick="pickEditUnit('${u}')">${u}</button>
+      `).join('');
+    }
+
+    function pickEditUnit(u) {
+      document.getElementById('editItemUnit').value = u;
+      renderEditUnitChips(u);
+    }
+
+    function renderEditCatChips(selected) {
+      const wrap = document.getElementById('editCatChips');
+      wrap.dataset.selected = selected;
+      wrap.innerHTML = CATEGORIES.map(c => `
+        <button type="button" class="unit-chip ${c.id === selected ? 'active' : ''}" onclick="renderEditCatChips('${c.id}')">${c.icon} ${c.name}</button>
+      `).join('');
+    }
+
+    function stepEditQty(delta) {
+      const el = document.getElementById('editItemQty');
+      const cur = parseFloat(toEnDigits(el.value)) || 1;
+      const step = cur < 1 && delta < 0 ? 0.25 : (cur % 1 !== 0 ? 0.5 : 1);
+      el.value = String(Math.max(0.25, Number((cur + delta * step).toFixed(2))));
+    }
+
+    function formatPriceInput(el) {
+      const digits = toEnDigits(el.value).replace(/[^\d]/g, '');
+      el.value = digits ? Number(digits).toLocaleString('en-US') : '';
+    }
+
+    function saveItemEdit() {
+      const id = document.getElementById('editItemId').value;
+      const item = state.items.find(it => it.id === id);
+      if (!item) return;
+
+      const newName = normalizeFa(document.getElementById('editItemName').value);
+      if (!newName) { showToast('نام کالا نمی‌تواند خالی باشد'); return; }
+
+      item.name = newName;
+      item.qty = toEnDigits(document.getElementById('editItemQty').value.trim()) || '1';
+      item.unit = document.getElementById('editItemUnit').value.trim() || 'عدد';
+      item.category = document.getElementById('editCatChips').dataset.selected || item.category;
+      const targetList = document.getElementById('editListChips').dataset.selected;
+      if (targetList) item.listId = targetList;
+      item.note = document.getElementById('editItemNote').value.trim();
+      if (prefs.showBudget) {
+        item.price = parseInt(toEnDigits(document.getElementById('editItemPrice').value).replace(/[^\d]/g, ''), 10) || 0;
+      }
+      item.urgent = document.getElementById('editItemUrgent').checked;
+      item.updatedAt = Date.now();
+
+      saveState();
+      renderAll();
+      closeModal('itemModal');
+      showToast('✓ تغییرات ذخیره و همگام شد');
+    }
+
+    function deleteEditingItem() {
+      const id = document.getElementById('editItemId').value;
+      const item = state.items.find(it => it.id === id);
+      if (!item) return;
+      item.deleted = true;
+      item.updatedAt = Date.now();
+      saveState();
+      renderAll();
+      closeModal('itemModal');
+      showToast(`🗑️ «${item.name}» حذف شد`, 'برگرداندن', () => {
+        item.deleted = false;
+        item.updatedAt = Date.now();
+        saveState();
+        renderAll();
+      });
+    }
+
+    /* ==================== BULK ADD & VOICE INPUT ==================== */
+    function openBulkModal() {
+      document.getElementById('bulkTextarea').value = '';
+      openModal('bulkModal');
+    }
+
+    function processBulkAdd() {
+      const raw = document.getElementById('bulkTextarea').value.trim();
+      if (!raw) return;
+      const parts = raw.split(/[\n،,]+/).map(s => s.replace(/^[\-\*•▫️🔥✓✅]+\s*/, '').trim()).filter(Boolean);
+      let count = 0;
+      parts.forEach(p => {
+        const parsed = parseSmartInput(p);
+        if (parsed) { addItem(parsed.name, parsed); count++; }
+      });
+      closeModal('bulkModal');
+      if (count > 0) showToast(`✨ ${toFaDigits(count)} قلم اضافه شد!`);
+    }
+
+    function startVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('تایپ صوتی در کروم اندروید پشتیبانی می‌شود');
+        return;
+      }
+      const btn = document.getElementById('voiceBtn');
+      const rec = new SpeechRec();
+      rec.lang = 'fa-IR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      btn.classList.add('listening');
+      showToast('🎙️ در حال شنیدن... مثلاً: شیر و دو کیلو گوجه');
+
+      rec.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        const chunks = transcript.split(/\s+و\s+/).map(s => s.trim()).filter(Boolean);
+        let added = 0;
+        chunks.forEach(ch => {
+          const parsed = parseSmartInput(ch);
+          if (parsed) { addItem(parsed.name, parsed); added++; }
+        });
+        if (added > 0) showToast(`🎙️ ${toFaDigits(added)} قلم از صدای شما ثبت شد!`);
+      };
+      rec.onerror = () => showToast('صدایی دریافت نشد؛ دوباره امتحان کنید');
+      rec.onend = () => btn.classList.remove('listening');
+      rec.start();
+    }
+
+    /* ==================== LISTS MANAGEMENT ==================== */
+    function openNewListModal() {
+      document.getElementById('editListId').value = '';
+      document.getElementById('listModalTitle').textContent = '📂 ساخت لیست خرید جدید';
+      document.getElementById('listModalSubmitBtn').textContent = '✓ ساخت لیست';
+      document.getElementById('newListName').value = '';
+      selectedNewListEmoji = '🛒';
+      renderNewListEmojiPicker();
+      openModal('newListModal');
+      setTimeout(() => document.getElementById('newListName').focus(), 180);
+    }
+
+    function openRenameListModal(listId) {
+      const list = state.lists.find(l => l.id === listId && !l.deleted);
+      if (!list) return;
+      document.getElementById('editListId').value = list.id;
+      document.getElementById('listModalTitle').textContent = '✏️ ویرایش نام و آیکون لیست';
+      document.getElementById('listModalSubmitBtn').textContent = '✓ ذخیره تغییرات';
+      document.getElementById('newListName').value = list.name;
+      selectedNewListEmoji = list.icon || '🛒';
+      renderNewListEmojiPicker();
+      openModal('newListModal');
+      setTimeout(() => document.getElementById('newListName').focus(), 180);
+    }
+
+    function renderNewListEmojiPicker() {
+      document.getElementById('newListIcons').innerHTML = LIST_EMOJIS.map(em => `
+        <button type="button" class="unit-chip ${em === selectedNewListEmoji ? 'active' : ''}" style="font-size:1.1rem;" onclick="selectedNewListEmoji='${em}';renderNewListEmojiPicker();">${em}</button>
+      `).join('');
+    }
+
+    function saveListModal() {
+      const name = normalizeFa(document.getElementById('newListName').value);
+      if (!name) { showToast('نام لیست را بنویسید'); return; }
+      const editId = document.getElementById('editListId').value;
+      const now = Date.now();
+      if (editId) {
+        const list = state.lists.find(l => l.id === editId);
+        if (list) {
+          list.name = name;
+          list.icon = selectedNewListEmoji;
+          list.updatedAt = now;
+        }
+        saveState();
+        renderAll();
+        closeModal('newListModal');
+        showToast(`✓ لیست «${name}» ویرایش شد`);
+      } else {
+        const newList = {
+          id: 'list_' + now.toString(36),
+          name,
+          icon: selectedNewListEmoji,
+          updatedAt: now,
+          deleted: false
+        };
+        state.lists.push(newList);
+        prefs.activeListId = newList.id;
+        savePrefs();
+        saveState();
+        renderAll();
+        closeModal('newListModal');
+        showToast(`📂 لیست «${name}» ساخته شد`);
+      }
+    }
+
+    function deleteList(listId) {
+      const activeLists = state.lists.filter(l => !l.deleted);
+      if (activeLists.length <= 1) { showToast('حداقل یک لیست باید باقی بماند'); return; }
+      const list = state.lists.find(l => l.id === listId);
+      if (!list) return;
+      const now = Date.now();
+      list.deleted = true;
+      list.updatedAt = now;
+      // Soft-delete items belonging to the deleted list so no orphans accumulate
+      state.items.forEach(it => {
+        if (!it.deleted && it.listId === listId) {
+          it.deleted = true;
+          it.updatedAt = now;
+        }
+      });
+      ensureValidActiveList();
+      savePrefs();
+      saveState();
+      renderAll();
+      showToast(`لیست «${list.name}» حذف شد`);
+    }
+
+    /* ==================== RENDERING ==================== */
+    function renderAll() {
+      renderHeaderRoleBadge();
+      renderListTabs();
+      renderMainList();
+      if (currentTab === 'catalog') renderCatalog();
+      if (currentTab === 'sync') renderSyncPanel();
+      if (currentTab === 'settings') renderSettings();
+    }
+
+    function renderHeaderRoleBadge() {
+      const badge = document.getElementById('headerRoleBadge');
+      const isSpouse = prefs.role === 'spouse';
+      badge.textContent = isSpouse ? `💛 ${prefs.spouseName}` : `👤 ${prefs.myName}`;
+      badge.classList.toggle('spouse', isSpouse);
+      document.getElementById('spouseFilterBtn').textContent = `💛 ${prefs.spouseName}`;
+    }
+
+    function renderListTabs() {
+      const wrap = document.getElementById('listTabsWrap');
+      const activeLists = state.lists.filter(l => !l.deleted);
+      wrap.innerHTML = activeLists.map(l => {
+        const rem = state.items.filter(it => !it.deleted && !it.checked && it.listId === l.id).length;
+        const isActive = l.id === prefs.activeListId;
+        return `
+          <button class="list-tab ${isActive ? 'active' : ''}" onclick="selectList('${l.id}')">
+            <span>${l.icon}</span>
+            <span>${escapeHtml(l.name)}</span>
+            ${rem > 0 ? `<span class="count-badge">${toFaDigits(rem)}</span>` : ''}
+          </button>
+        `;
+      }).join('') + `<button class="list-tab add-tab" onclick="openNewListModal()">+ جدید</button>`;
+    }
+
+    function selectList(id) {
+      prefs.activeListId = id;
+      savePrefs();
+      renderAll();
+    }
+
+    function renderSuggestions(query) {
+      const bar = document.getElementById('suggestionsBar');
+      const q = searchKey(query);
+      if (!q) { bar.style.display = 'none'; return; }
+      const matches = CATALOG.filter(it => searchKey(it.n).includes(q)).slice(0, 7);
+      if (!matches.length) { bar.style.display = 'none'; return; }
+      bar.style.display = 'flex';
+      bar.innerHTML = matches.map(it => `
+        <button class="suggestion-chip" data-n="${escapeHtml(it.n)}" data-c="${it.c}" data-u="${it.u}" onclick="quickPickSuggestion(this.dataset.n, this.dataset.c, this.dataset.u)">
+          <span>${it.e}</span>
+          <span>${escapeHtml(it.n)}</span>
+        </button>
+      `).join('');
+    }
+
+    function quickPickSuggestion(name, cat, unit) {
+      addItem(name, { category: cat, unit, qty: '1' });
+      const inp = document.getElementById('quickAddInput');
+      inp.value = '';
+      renderSuggestions('');
+      inp.focus();
+    }
+
+    function toggleFilter(f) {
+      activeFilter = (activeFilter === f) ? 'all' : f;
+      renderMainList();
+    }
+
+    function renderMainList() {
+      const container = document.getElementById('listContainer');
+      const listItems = state.items.filter(it => !it.deleted && it.listId === prefs.activeListId);
+      const unboughtAll = listItems.filter(it => !it.checked);
+      const unbought = activeFilter === 'urgent'
+        ? unboughtAll.filter(it => it.urgent)
+        : (activeFilter === 'spouse' ? unboughtAll.filter(it => it.addedBy === 'spouse') : unboughtAll);
+      const bought = listItems.filter(it => it.checked);
+
+      const total = listItems.length;
+      const done = bought.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('statsSummaryText').innerHTML = total === 0
+        ? 'سبد خرید خالی است'
+        : (unboughtAll.length === 0
+            ? `🎉 تمام ${toFaDigits(total)} قلم خریداری شد!`
+            : `🛍️ ${toFaDigits(unboughtAll.length)} قلم باقی‌مانده از ${toFaDigits(total)}`);
+
+      document.getElementById('urgentFilterBtn').className = 'mini-filter' + (activeFilter === 'urgent' ? ' active-urgent' : '');
+      document.getElementById('spouseFilterBtn').className = 'mini-filter' + (activeFilter === 'spouse' ? ' active-spouse' : '');
+
+      // Per-Device Budget Bar
+      const budgetBar = document.getElementById('budgetSummaryBar');
+      if (prefs.showBudget) {
+        budgetBar.style.display = 'flex';
+        const boughtMoney = bought.reduce((acc, it) => acc + (Number(it.price) || 0), 0);
+        const allMoney = listItems.reduce((acc, it) => acc + (Number(it.price) || 0), 0);
+        document.getElementById('boughtSumChip').textContent = '🛒 سبد فعلی: ' + (boughtMoney > 0 ? formatToman(boughtMoney, true) : '۰ تومان');
+        const allChip = document.getElementById('allSumChip');
+        if (allMoney > boughtMoney) {
+          allChip.style.display = 'inline-flex';
+          allChip.textContent = 'برآورد کل: ' + formatToman(allMoney);
+        } else {
+          allChip.style.display = 'none';
+        }
+      } else {
+        budgetBar.style.display = 'none';
+      }
+
+      if (total === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-emoji">🧺</div>
+            <h3 class="empty-title">لیست خرید این بخش خالی است</h3>
+            <p class="empty-sub">از نوار بالا بنویسید (مثلاً: «گوجه ۲ کیلو» یا «فوری نان سنگک»)<br/>یا از کاتالوگ جامع ایرانی با یک لمس انتخاب کنید.</p>
+            <div class="empty-actions">
+              <button class="chip-btn primary" onclick="switchTab('catalog')">✨ باز کردن کاتالوگ سریع</button>
+              <button class="chip-btn" onclick="openBulkModal()">📋 کپی لیست از پیام‌رسان</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+
+      if (total > 0 && unboughtAll.length === 0) {
+        const boughtMoney = bought.reduce((acc, it) => acc + (Number(it.price) || 0), 0);
+        html += `
+          <div class="celebrate-banner">
+            <div>
+              <div style="font-weight:800; font-size:0.94rem;">🎉 خسته نباشید! تمام اقلام خریداری شد</div>
+              <div style="font-size:0.75rem; opacity:0.92;">${prefs.showBudget && boughtMoney > 0 ? `مجموع خرید: ${formatToman(boughtMoney, true)}` : 'می‌توانید لیست را برای خرید بعدی پاکسازی کنید.'}</div>
+            </div>
+            <button class="chip-btn" style="color:#0D6E66; border:none;" onclick="archiveAndClearCompleted(${prefs.showBudget && boughtMoney > 0})">${prefs.showBudget && boughtMoney > 0 ? 'ثبت فاکتور' : 'پاکسازی'}</button>
+          </div>
+        `;
+      }
+
+      const sortFn = (a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0);
+
+      if (prefs.viewMode === 'tile') {
+        if (unbought.length > 0) {
+          html += `<div class="tile-grid">` + [...unbought].sort(sortFn).map(it => renderTileCard(it)).join('') + `</div>`;
+        } else if (activeFilter !== 'all' && unboughtAll.length > 0) {
+          html += `<div class="empty-state" style="padding:22px;"><p class="empty-sub" style="margin:0 0 10px;">موردی با این فیلتر یافت نشد.</p><button class="chip-btn" onclick="activeFilter='all';renderMainList();">نمایش همه اقلام</button></div>`;
+        }
+      } else {
+        if (unbought.length > 0) {
+          const byCat = {};
+          unbought.forEach(it => {
+            if (!byCat[it.category]) byCat[it.category] = [];
+            byCat[it.category].push(it);
+          });
+          CATEGORIES.forEach(cat => {
+            const arr = byCat[cat.id];
+            if (!arr || !arr.length) return;
+            arr.sort(sortFn);
+            const isCol = !!collapsedCats[cat.id];
+            html += `
+              <div class="cat-group">
+                <div class="cat-header" onclick="toggleCatCollapse('${cat.id}')">
+                  <div class="cat-title">
+                    <span>${cat.icon}</span>
+                    <span>${cat.name}</span>
+                    <span class="cat-count">${toFaDigits(arr.length)}</span>
+                  </div>
+                  <span style="font-size:0.74rem; color:var(--text-3);">${isCol ? '◀' : '▼'}</span>
+                </div>
+                ${isCol ? '' : `<div class="items-stack">${arr.map(it => renderListRow(it)).join('')}</div>`}
+              </div>
+            `;
+          });
+        } else if (activeFilter !== 'all' && unboughtAll.length > 0) {
+          html += `<div class="empty-state" style="padding:22px;"><p class="empty-sub" style="margin:0 0 10px;">موردی با این فیلتر یافت نشد.</p><button class="chip-btn" onclick="activeFilter='all';renderMainList();">نمایش همه اقلام</button></div>`;
+        }
+      }
+
+      if (bought.length > 0) {
+        bought.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        const boughtMoney = bought.reduce((acc, it) => acc + (Number(it.price) || 0), 0);
+        html += `
+          <div class="completed-wrap">
+            <div class="completed-header">
+              <div class="completed-title" onclick="completedCollapsed=!completedCollapsed;renderMainList();">
+                <span>${completedCollapsed ? '◀' : '▼'}</span>
+                <span>✅ خریداری‌شده‌ها (${toFaDigits(bought.length)})</span>
+              </div>
+              <div style="display:flex; gap:6px;">
+                ${(prefs.showBudget && boughtMoney > 0) ? `<button class="text-save-btn" onclick="archiveAndClearCompleted(true)">🧾 ثبت فاکتور و پاکسازی</button>` : ''}
+                <button class="text-danger-btn" onclick="archiveAndClearCompleted(false)">🧹 پاکسازی</button>
+              </div>
+            </div>
+            ${completedCollapsed ? '' : (
+              prefs.viewMode === 'tile'
+                ? `<div class="tile-grid">${bought.map(it => renderTileCard(it)).join('')}</div>`
+                : `<div class="items-stack">${bought.map(it => renderListRow(it)).join('')}</div>`
+            )}
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderListRow(it) {
+      const qtyText = (it.qty && (it.qty !== '1' || it.unit !== 'عدد'))
+        ? `${toFaDigits(it.qty)} ${escapeHtml(it.unit)}`
+        : '';
+      const isSpouseAuthor = it.addedBy === 'spouse';
+      const authorLabel = isSpouseAuthor ? prefs.spouseName : prefs.myName;
+      const hasPrice = Number(it.price) > 0;
+
+      return `
+        <div class="item-card ${it.urgent && !it.checked ? 'urgent' : ''} ${it.checked ? 'checked' : ''}">
+          <button class="check-btn ${it.checked ? 'is-checked' : ''}" onclick="toggleCheckItem('${it.id}')" aria-label="تیک خرید">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </button>
+          <div class="item-body" onclick="openItemEditor('${it.id}')">
+            <div class="item-top-line">
+              <span class="item-name">${escapeHtml(it.name)}</span>
+              ${it.urgent && !it.checked ? '<span class="urgent-tag">🔥 فوری</span>' : ''}
+            </div>
+            ${(qtyText || it.note || prefs.showAuthor) ? `
+              <div class="item-meta">
+                ${qtyText ? `<span class="meta-pill">${qtyText}</span>` : ''}
+                ${it.note ? `<span class="meta-note">📝 ${escapeHtml(it.note)}</span>` : ''}
+                ${prefs.showAuthor ? `<span class="meta-author ${isSpouseAuthor ? 'from-spouse' : ''}">${isSpouseAuthor ? '💛 ' : ''}${escapeHtml(authorLabel)}</span>` : ''}
+              </div>
+            ` : ''}
+          </div>
+          ${prefs.showBudget ? `
+            <button class="quick-price-btn ${hasPrice ? 'has-price' : ''}" onclick="event.stopPropagation();openQuickPrice('${it.id}')">
+              ${hasPrice ? formatToman(it.price) : '+ قیمت'}
+            </button>
+          ` : ''}
+          <button class="item-edit-btn" onclick="openItemEditor('${it.id}')" aria-label="ویرایش">⋯</button>
+        </div>
+      `;
+    }
+
+    function renderTileCard(it) {
+      const emoji = guessItemEmoji(it.name, it.category);
+      const qtyText = (it.qty && (it.qty !== '1' || it.unit !== 'عدد'))
+        ? `${toFaDigits(it.qty)} ${escapeHtml(it.unit)}`
+        : '';
+      const hasPrice = Number(it.price) > 0;
+      return `
+        <div class="item-tile ${it.checked ? 'checked' : (it.urgent ? 'urgent' : 'needed')}" onclick="toggleCheckItem('${it.id}')">
+          ${it.urgent && !it.checked ? '<span class="tile-urgent-dot">🔥</span>' : ''}
+          <button class="tile-edit-mini" onclick="event.stopPropagation();openItemEditor('${it.id}')" title="ویرایش">✎</button>
+          <div class="tile-emoji">${emoji}</div>
+          <div class="tile-name">${escapeHtml(it.name)}</div>
+          ${qtyText ? `<div class="tile-qty">${qtyText}</div>` : ''}
+          ${prefs.showBudget ? `<button class="tile-price-btn ${hasPrice ? 'has-price' : ''}" onclick="event.stopPropagation();openQuickPrice('${it.id}')">${hasPrice ? formatToman(it.price) : '+ قیمت'}</button>` : ''}
+        </div>
+      `;
+    }
+
+    function toggleCatCollapse(catId) {
+      collapsedCats[catId] = !collapsedCats[catId];
+      renderMainList();
+    }
+
+    /* ==================== CATALOG PAGE ==================== */
+    function renderCatalog() {
+      const activeList = state.lists.find(l => l.id === prefs.activeListId && !l.deleted);
+      document.getElementById('catalogActiveListName').textContent = `«${activeList?.name || 'خرید روزانه'}»`;
+
+      const catTabs = [
+        { id: 'all', name: 'همه', icon: '🌟' },
+        { id: 'freq', name: 'پرتکرارها', icon: '⭐' },
+        ...CATEGORIES
+      ];
+      document.getElementById('catalogCatPills').innerHTML = catTabs.map(c => `
+        <button class="cat-pill ${catalogCat === c.id ? 'active' : ''}" onclick="catalogCat='${c.id}';renderCatalog();">${c.icon} ${c.name}</button>
+      `).join('');
+
+      const q = searchKey(document.getElementById('catalogSearchInput').value);
+      let list = [...CATALOG];
+      if (catalogCat === 'freq') {
+        const freqNames = Object.entries(state.freq).sort((a, b) => b[1] - a[1]).map(e => e[0]);
+        const fromCat = freqNames.map(fn => CATALOG.find(c => searchKey(c.n) === searchKey(fn)) || { n: fn, c: guessCategory(fn), e: guessItemEmoji(fn, guessCategory(fn)), u: lookupCatalogUnit(fn) });
+        list = fromCat.length ? fromCat : CATALOG.slice(0, 18);
+      } else if (catalogCat !== 'all') {
+        list = list.filter(it => it.c === catalogCat);
+      }
+      if (q) {
+        list = list.filter(it => searchKey(it.n).includes(q));
+      }
+
+      const activeNames = new Set(
+        state.items.filter(it => !it.deleted && !it.checked && it.listId === prefs.activeListId).map(it => searchKey(it.name))
+      );
+
+      document.getElementById('catalogGrid').innerHTML = list.map(it => {
+        const inList = activeNames.has(searchKey(it.n));
+        return `
+          <div class="catalog-tile ${inList ? 'in-list' : ''}" data-n="${escapeHtml(it.n)}" data-c="${it.c}" data-u="${it.u}" onclick="toggleCatalogItem(this.dataset.n, this.dataset.c, this.dataset.u)">
+            ${inList ? '<span class="catalog-check">✓</span>' : ''}
+            <div class="tile-emoji">${it.e}</div>
+            <div class="tile-name">${escapeHtml(it.n)}</div>
+          </div>
+        `;
+      }).join('') || `<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--text-2);">موردی یافت نشد</div>`;
+    }
+
+    function toggleCatalogItem(name, cat, unit) {
+      const normKey = searchKey(name);
+      const existing = state.items.find(it => !it.deleted && !it.checked && it.listId === prefs.activeListId && searchKey(it.name) === normKey);
+      if (existing) {
+        existing.deleted = true;
+        existing.updatedAt = Date.now();
+        saveState();
+        vibrate(10);
+        showToast(`«${name}» از لیست برداشته شد`);
+      } else {
+        addItem(name, { category: cat, unit, qty: '1', allowDuplicate: true });
+        showToast(`✓ «${name}» اضافه شد`);
+      }
+      renderCatalog();
+      renderListTabs();
+    }
+
+    /* ==================== SYNC & SETTINGS PANELS ==================== */
+    function renderSyncPanel() {
+      document.getElementById('gistTokenInput').value = prefs.cloud.gistToken || '';
+      document.getElementById('gistIdInput').value = prefs.cloud.gistId || '';
+
+      const connBox = document.getElementById('cloudConnectedBox');
+      if (prefs.cloud.enabled) {
+        connBox.style.display = 'block';
+        document.getElementById('cloudLastSyncLabel').textContent = `آخرین بررسی زنده: ${formatRelativeSyncTime()} • به‌روزرسانی خودکار هر ۱۰ ثانیه`;
+      } else {
+        connBox.style.display = 'none';
+      }
+    }
+
+    function renderSettings() {
+      document.getElementById('roleMeBtn').classList.toggle('active', (prefs.role || 'me') === 'me');
+      document.getElementById('roleSpouseBtn').classList.toggle('active', prefs.role === 'spouse');
+      document.getElementById('myNameInput').value = prefs.myName || 'من';
+      document.getElementById('spouseNameInput').value = prefs.spouseName || 'بانوی خونه';
+      document.getElementById('setDarkToggle').checked = prefs.theme === 'dark';
+      document.getElementById('setBudgetToggle').checked = !!prefs.showBudget;
+      document.getElementById('setChimeToggle').checked = !!prefs.partnerChime;
+      document.getElementById('setAuthorToggle').checked = !!prefs.showAuthor;
+      document.getElementById('setHapticToggle').checked = !!prefs.haptic;
+
+      const activeLists = state.lists.filter(l => !l.deleted);
+      document.getElementById('manageListsContainer').innerHTML = activeLists.map(l => {
+        const cnt = state.items.filter(it => !it.deleted && it.listId === l.id).length;
+        return `
+          <div class="manage-list-row">
+            <div style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.88rem;">
+              <span>${l.icon}</span>
+              <span>${escapeHtml(l.name)}</span>
+              <span style="font-size:0.74rem; color:var(--text-3);">(${toFaDigits(cnt)} قلم)</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="text-save-btn" onclick="openRenameListModal('${l.id}')">ویرایش</button>
+              ${activeLists.length > 1 ? `<button class="text-danger-btn" onclick="deleteList('${l.id}')">حذف</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ==================== UI CONTROLS ==================== */
+    function switchTab(tab) {
+      currentTab = tab;
+      ['list', 'catalog', 'sync', 'settings'].forEach(t => {
+        document.getElementById('page-' + t).classList.toggle('active', t === tab);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'catalog') renderCatalog();
+      if (tab === 'sync') renderSyncPanel();
+      if (tab === 'settings') renderSettings();
+      if (tab === 'list') renderMainList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', prefs.theme);
+      document.getElementById('themeBtn').textContent = prefs.theme === 'dark' ? '☀️' : '🌙';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', prefs.theme === 'dark' ? '#0C1313' : '#0D6E66');
+    }
+
+    function toggleTheme(forceDark = null) {
+      prefs.theme = forceDark !== null ? (forceDark ? 'dark' : 'light') : (prefs.theme === 'dark' ? 'light' : 'dark');
+      savePrefs();
+      applyTheme();
+      if (currentTab === 'settings') renderSettings();
+    }
+
+    function toggleViewMode() {
+      prefs.viewMode = prefs.viewMode === 'list' ? 'tile' : 'list';
+      savePrefs();
+      updateViewModeBtn();
+      renderMainList();
+      showToast(prefs.viewMode === 'tile' ? '⊞ نمای کارتی بصری فعال شد' : '☰ نمای لیستی دسته‌بندی‌شده فعال شد');
+    }
+
+    function updateViewModeBtn() {
+      const btn = document.getElementById('viewModeBtn');
+      btn.textContent = prefs.viewMode === 'tile' ? '☰' : '⊞';
+      btn.classList.toggle('active', prefs.viewMode === 'tile');
+    }
+
+    function pickInitialProfile(role) {
+      prefs.role = role;
+      prefs.showBudget = (role === 'me'); // Enable price mode on husband's phone, keep wife's phone ultra-simple!
+      savePrefs();
+      document.getElementById('profileBanner').style.display = 'none';
+      showToast(role === 'me'
+        ? '✓ گوشی شما تنظیم شد (امکان ثبت قیمت فعال است)'
+        : '💛 گوشی بانوی خونه با ظاهر ساده و آرام تنظیم شد');
+      renderAll();
+    }
+
+    function setActiveRole(role) {
+      prefs.role = role;
+      savePrefs();
+      renderAll();
+      showToast('✓ هویت این گوشی تغییر کرد');
+    }
+
+    function saveProfileNames() {
+      prefs.myName = document.getElementById('myNameInput').value.trim() || 'من';
+      prefs.spouseName = document.getElementById('spouseNameInput').value.trim() || 'بانوی خونه';
+      savePrefs();
+      renderAll();
+    }
+
+    function toggleSetting(key, val) {
+      prefs[key] = val;
+      savePrefs();
+      renderAll();
+      if (key === 'showBudget') {
+        showToast(val ? '💰 حالت درج قیمت و جمع سبد روی این گوشی فعال شد' : 'حالت درج قیمت روی این گوشی مخفی شد');
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    /* ==================== BACKUP & RESTORE ==================== */
+    function exportBackup() {
+      const data = { version: 2, exportedAt: new Date().toISOString(), state };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hamsabad-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('💾 فایل پشتیبان دانلود شد');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incoming = parsed.state || parsed;
+          if (!incoming.lists || !incoming.items) throw new Error();
+          state = mergeStates(state, { ...incoming, isSeed: false });
+          saveState(true, true);
+          renderAll();
+          showToast('✅ پشتیبان با موفقیت بازیابی و ادغام شد!');
+        } catch (err) {
+          showToast('❌ فایل پشتیبان معتبر نیست');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    /* ==================== PWA INSTALL ==================== */
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!localStorage.getItem('hamsabad_install_dismissed')) {
+        document.getElementById('pwaInstallBanner').style.display = 'flex';
+      }
+    });
+
+    async function installPWA() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('pwaInstallBanner').style.display = 'none';
+      if (outcome === 'accepted') showToast('🎉 هم‌سبد روی گوشی نصب شد!');
+    }
+
+    function dismissInstallBanner() {
+      localStorage.setItem('hamsabad_install_dismissed', '1');
+      document.getElementById('pwaInstallBanner').style.display = 'none';
+    }
+
+    /* ==================== BOOTSTRAP ==================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAll();
+      applyTheme();
+      updateViewModeBtn();
+
+      function handleUrlHashOrSearch() {
+        const src = window.location.hash || window.location.search || '';
+        if (src.includes('pair=')) {
+          const handled = tryHandlePairOrSyncString(src);
+          if (handled && window.history.replaceState) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
+        } else if (src.includes('tab=')) {
+          const m = src.match(/tab=(list|catalog|sync|settings)/);
+          if (m) switchTab(m[1]);
+        }
+      }
+      handleUrlHashOrSearch();
+      window.addEventListener('hashchange', handleUrlHashOrSearch);
+
+      // Keyboard ergonomics (Enter to submit modals, Escape to close)
+      document.getElementById('qpTotalInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); saveQuickPrice(true); }
+      });
+      document.getElementById('newListName').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); saveListModal(); }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        }
+      });
+
+      if (!prefs.role) {
+        document.getElementById('profileBanner').style.display = 'flex';
+      }
+
+      const qInput = document.getElementById('quickAddInput');
+      qInput.addEventListener('input', (e) => renderSuggestions(e.target.value));
+      qInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); handleQuickAdd(); }
+      });
+
+      // Cloud sync lifecycle
+      if (prefs.cloud.enabled) {
+        updateSyncIndicator('ok', 'متصل • در حال بررسی...');
+        startAutoPoll();
+        syncNow(false);
+      } else {
+        updateSyncIndicator('', 'برای اتصال ثابت گیت‌هاب بزنید');
+      }
+
+      // Immediate live refresh whenever user switches back to app or internet returns
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && prefs.cloud.enabled) syncNow(false);
+      });
+      window.addEventListener('focus', () => {
+        if (prefs.cloud.enabled) syncNow(false);
+      });
+      window.addEventListener('online', () => {
+        if (prefs.cloud.enabled) syncNow(false);
+      });
+
+      // Refresh relative time text every 30s
+      setInterval(() => {
+        if (prefs.cloud.enabled && !isSyncing && navigator.onLine) {
+          updateSyncIndicator('ok', 'متصل • ' + formatRelativeSyncTime());
+        }
+      }, 30000);
+
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
